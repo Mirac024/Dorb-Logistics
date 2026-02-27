@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "C:\\Users\\joepv\\.config\\herd\\bin\\php85\\php.exe",
+            "args": [
+                "C:\\Dev\\Laravel\\dorb\\artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
