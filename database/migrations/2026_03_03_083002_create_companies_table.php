@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('iban');
             $table->string('name');
+            $table->string('email')->unique();
+            $table->string('vat_number')->unique();
             $table->string('business_id');
             $table->string('country');
             $table->string('phone_number');
@@ -24,6 +26,9 @@ return new class extends Migration
 
         Schema::create('company_addresses', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
+            $table->foreignId('address_id')->constrained('addresses')->onDelete('cascade');
+            $table->boolean('is_primary')->default(false);
             $table->timestamps();
         });
     }

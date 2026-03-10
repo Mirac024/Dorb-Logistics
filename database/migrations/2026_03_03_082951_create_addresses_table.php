@@ -11,40 +11,22 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('cities', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->timestamps();
-        });
-
-        Schema::create('provinces', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->timestamps();
-        });
-
-        Schema::create('countries', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->timestamps();
-        });
-
-        Schema::create('streets', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->timestamps();
-        });
-
         Schema::create('addresses', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('street_id')->constrained('streets');
-            $table->foreignId('city_id')->constrained('cities');
-            $table->foreignId('province_id')->constrained('provinces');
-            $table->foreignId('country_id')->constrained('countries');
-            $table->string('postal_code');
+
+            $table->string('street');
             $table->string('house_number');
             $table->string('house_number_suffix')->nullable();
+            $table->string('postal_code');
+            $table->string('city');
+            $table->string('province')->nullable();
+            $table->string('country', 2);
+
             $table->timestamps();
+
+            $table->index('postal_code');
+            $table->index('city');
+            $table->index('country');
         });
     }
 
@@ -54,9 +36,5 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('addresses');
-        Schema::dropIfExists('streets');
-        Schema::dropIfExists('cities');
-        Schema::dropIfExists('provinces');
-        Schema::dropIfExists('countries');
     }
 };
