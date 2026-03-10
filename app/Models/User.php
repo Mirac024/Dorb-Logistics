@@ -24,9 +24,14 @@ class User extends Authenticatable
         'infix',
         'last_name',
         'phone_number',
+        'iban',
         'email',
         'password',
         'country',
+    ];
+
+    protected $guarded = [
+        'role'
     ];
 
     /**
