@@ -47,14 +47,7 @@ class CreateNewUser implements CreatesNewUsers
         ])->validate();
 
         return DB::transaction(function () use ($input) {
-            $fullName = trim(implode(' ', array_filter([
-                $input['first_name'],
-                $input['infix'] ?? null,
-                $input['last_name'],
-            ])));
-
             $contact = User::create([
-                'name' => $fullName,
                 'first_name' => $input['first_name'],
                 'infix' => $input['infix'] ?? null,
                 'last_name' => $input['last_name'],
