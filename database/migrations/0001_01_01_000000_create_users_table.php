@@ -15,13 +15,14 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('first_name');
+            $table->string('remember_token')->nullable();
             $table->string('infix')->nullable();
             $table->string('last_name');
             $table->string('email')->unique();
             $table->string('password')->nullable();
             $table->string('phone_number');
             $table->string('iban')->nullable();
-            $table->string('role', Roles::cases());
+            $table->enum('role', Roles::cases())->default(Roles::CUSTOMER->value);
             $table->softDeletes();
             $table->timestamps();
         });

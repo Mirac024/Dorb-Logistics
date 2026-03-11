@@ -47,7 +47,7 @@ class PlannerController extends Controller
             $user->role = Roles::PLANNER;
             $user->save();
 
-            Password::sendResetLink(['email' => $validated->email]);
+            Password::sendResetLink(['email' => $validated['email']]);
         } catch (\Exception $exception) {
             return redirect()->route('planners.create')->with('error', $exception->getMessage());
         }

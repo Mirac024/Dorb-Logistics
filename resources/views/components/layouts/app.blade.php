@@ -16,11 +16,7 @@
                 {{ config('app.name') }}
             </a>
 
-            <nav class="flex items-center gap-6 text-sm font-medium">
-                <a href="/" class="text-gray-600 transition hover:text-indigo-600">Home</a>
-                <a href="/login" class="text-gray-600 transition hover:text-indigo-600">Login</a>
-                <a href="/register" class="text-indigo-600">Register</a>
-            </nav>
+            <x-layouts.navbar />
         </div>
     </header>
 

@@ -27,7 +27,7 @@ class User extends Authenticatable
         'iban',
         'email',
         'password',
-        'country',
+        'remember_token',
     ];
 
     protected $guarded = [
