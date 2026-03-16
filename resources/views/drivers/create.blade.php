@@ -1,6 +1,4 @@
-@extends('layout.app')
-
-@section('content')
+<x-layouts.app>
 
 <div class="max-w-5xl mx-auto mt-10 bg-white shadow-lg rounded-xl p-10">
 
@@ -120,4 +118,4 @@ Chauffeur Opslaan
 
 </div>
 
-@endsection
+</x-layouts.app>

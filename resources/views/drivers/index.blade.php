@@ -1,121 +1,110 @@
-@extends('layout.app')
+<x-layouts.app>
 
-@section('content')
+<div class="p-6">
 
-<div class="max-w-7xl mx-auto mt-10">
+    <div class="mb-4">
+        <a href="{{ route('drivers.create') }}"
+           class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-4 py-2 rounded-lg shadow transition">
+            <span class="text-lg font-bold">+</span>
+            Chauffeur toevoegen
+        </a>
+    </div>
 
-<div class="flex justify-between items-center mb-6">
+    <div class="overflow-x-auto">
+        <table class="min-w-full border border-gray-200 rounded-lg overflow-hidden">
 
-<h1 class="text-3xl font-bold" style="color:#328586;">
-Chauffeurs
-</h1>
+            <thead class="bg-gray-100 text-gray-700 text-sm uppercase tracking-wider">
+            <tr>
+                <th class="px-6 py-3 text-left">Voornaam</th>
+                <th class="px-6 py-3 text-left">Achternaam</th>
+                <th class="px-6 py-3 text-left">Email</th>
+                <th class="px-6 py-3 text-left">Telefoon</th>
+                <th class="px-6 py-3 text-left">Rijbewijs</th>
+                <th class="px-6 py-3 text-left">Status</th>
+                <th class="px-6 py-3 text-left">In dienst</th>
+                <th class="px-6 py-3 text-left">Bewerken</th>
+                <th class="px-6 py-3 text-left">Verwijderen</th>
+            </tr>
+            </thead>
 
-<a href="{{ route('drivers.create') }}"
-class="px-5 py-2 text-white rounded-lg shadow"
-style="background:#58dd0f;">
-+ Chauffeur toevoegen
-</a>
+            <tbody class="divide-y divide-gray-200">
 
-</div>
+            @forelse($drivers as $driver)
 
+                <tr>
 
-<div class="bg-white shadow rounded-lg overflow-x-auto">
+                    <td class="px-6 py-4 font-medium text-gray-900">
+                        {{ $driver->first_name }}
+                    </td>
 
-<table class="w-full text-left">
+                    <td class="px-6 py-4 text-gray-700">
+                        {{ $driver->last_name }}
+                    </td>
 
-<thead style="background:#328586;" class="text-white">
+                    <td class="px-6 py-4 text-gray-700">
+                        {{ $driver->email }}
+                    </td>
 
-<tr>
-<th class="p-3">Voornaam</th>
-<th class="p-3">Achternaam</th>
-<th class="p-3">Email</th>
-<th class="p-3">Telefoon</th>
-<th class="p-3">Rijbewijs</th>
-<th class="p-3">Status</th>
-<th class="p-3">In dienst</th>
-<th class="p-3">Acties</th>
-</tr>
+                    <td class="px-6 py-4 text-gray-700">
+                        {{ $driver->phone_number }}
+                    </td>
 
-</thead>
+                    <td class="px-6 py-4 text-gray-700">
+                        {{ $driver->driverInformation->license ?? '-' }}
+                    </td>
 
-<tbody>
+                    <td class="px-6 py-4">
+                        @if($driver->deleted_at)
+                            <span class="text-red-500 font-semibold">Uit dienst</span>
+                        @else
+                            <span class="text-green-600 font-semibold">Actief</span>
+                        @endif
+                    </td>
 
-@forelse($drivers as $driver)
+                    <td class="px-6 py-4 text-gray-700">
+                        {{ $driver->created_at->format('d-m-Y') }}
+                    </td>
 
-<tr class="border-b hover:bg-gray-50">
+                    <td class="px-6 py-4 text-center">
+                        <a href="{{ route('drivers.edit',$driver->id) }}"
+                           class="text-blue-600 hover:text-blue-800 transform hover:scale-150 cursor-pointer transition duration-200">
+                            ✏️
+                        </a>
+                    </td>
 
-<td class="p-3">
-{{ $driver->first_name }}
-</td>
+                    <td class="px-6 py-4 text-center">
 
-<td class="p-3">
-{{ $driver->last_name }}
-</td>
+                        <form action="{{ route('drivers.destroy',$driver->id) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
 
-<td class="p-3">
-{{ $driver->email }}
-</td>
+                            <button
+                                class="text-red-600 hover:text-red-800 transform hover:scale-150 cursor-pointer transition duration-200"
+                                onclick="return confirm('Weet u zeker dat u {{ $driver->first_name }} {{ $driver->last_name }} wilt verwijderen?')">
+                                🗑️
+                            </button>
 
-<td class="p-3">
-{{ $driver->phone_number }}
-</td>
+                        </form>
 
-<td class="p-3">
-{{ $driver->driverInformation->license ?? '-' }}
-</td>
+                    </td>
 
-<td class="p-3">
+                </tr>
 
-@if($driver->deleted_at)
-<span class="text-red-500 font-semibold">Uit dienst</span>
-@else
-<span class="text-green-600 font-semibold">Actief</span>
-@endif
+            @empty
 
-</td>
+                <tr>
+                    <td colspan="9" class="text-center py-6 text-gray-500">
+                        Geen chauffeurs gevonden
+                    </td>
+                </tr>
 
-<td class="p-3">
-{{ $driver->created_at->format('d-m-Y') }}
-</td>
+            @endforelse
 
-<td class="p-3 flex gap-2">
+            </tbody>
 
-<a href="{{ route('drivers.edit',$driver->id) }}"
-class="px-3 py-1 text-white rounded"
-style="background:#328586;">
-Bewerken
-</a>
-
-<form action="{{ route('drivers.destroy',$driver->id) }}" method="POST">
-@csrf
-@method('DELETE')
-
-<button class="px-3 py-1 bg-red-500 text-white rounded">
-Verwijderen
-</button>
-
-</form>
-
-</td>
-
-</tr>
-
-@empty
-
-<tr>
-<td colspan="8" class="text-center p-6 text-gray-500">
-Geen chauffeurs gevonden
-</td>
-</tr>
-
-@endforelse
-
-</tbody>
-
-</table>
+        </table>
+    </div>
 
 </div>
 
-</div>
-
-@endsection
+</x-layouts.app>

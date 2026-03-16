@@ -1,6 +1,4 @@
-@extends('layout.app')
-
-@section('content')
+<x-layouts.app>
 
 <div class="max-w-7xl mx-auto mt-10 bg-white shadow-lg rounded-lg p-8">
 
@@ -16,7 +14,7 @@ Companies
 <thead style="background:#328586;" class="text-white">
 <tr>
 <th class="p-3 text-left">ID</th>
-<th class="p-3 text-left">Name</th>
+<th class="p-3 text-left">Name</th> 
 <th class="p-3 text-left">Email</th>
 <th class="p-3 text-left">IBAN</th>
 <th class="p-3 text-left">VAT</th>
@@ -88,4 +86,4 @@ Contact toevoegen
 
 </div>
 
-@endsection
+</x-layouts.app>
