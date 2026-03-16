@@ -67,7 +67,7 @@
                                         value="{{ $country->iso_alpha_2 }}"
                                         {{ old('country') == $country->iso_alpha_2 ? 'selected' : '' }}
                                     >
-                                        {{ $country->official_name }}
+                                        {{ $country->translate('nl')->name }}
                                     </option>
                                 @endforeach
 

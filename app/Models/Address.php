@@ -9,7 +9,6 @@ class Address extends Model
     protected $fillable = [
         'street',
         'house_number',
-        'house_number_suffix',
         'postal_code',
         'city',
         'province',
