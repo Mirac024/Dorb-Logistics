@@ -1,6 +1,4 @@
-@extends('layout.app')
-
-@section('content')
+<x-layouts.app>
 
 <div class="max-w-5xl mx-auto mt-10 bg-white shadow-lg rounded-lg p-8">
 
@@ -78,12 +76,12 @@ Rijbewijs
 <option value="">Selecteer</option>
 
 <option value="C"
-{{ old('license',$driver->driverInformation->license) == 'C' ? 'selected' : '' }}>
+{{ old('license',$driver->driverInformation->license ?? '') == 'C' ? 'selected' : '' }}>
 C
 </option>
 
 <option value="D"
-{{ old('license',$driver->driverInformation->license) == 'D' ? 'selected' : '' }}>
+{{ old('license',$driver->driverInformation->license ?? '') == 'D' ? 'selected' : '' }}>
 D
 </option>
 
@@ -112,4 +110,4 @@ Opslaan
 
 </div>
 
-@endsection
+</x-layouts.app>

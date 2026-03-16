@@ -1,6 +1,4 @@
-@extends('layout.app')
-
-@section('content')
+<x-layouts.app>
 
 <div class="max-w-7xl mx-auto mt-10 bg-white shadow-lg rounded-lg p-8">
 
@@ -88,4 +86,4 @@ Contact toevoegen
 
 </div>
 
-@endsection
+</x-layouts.app>
