@@ -16,7 +16,7 @@ Companies
 <thead style="background:#328586;" class="text-white">
 <tr>
 <th class="p-3 text-left">ID</th>
-<th class="p-3 text-left">Name</th>
+<th class="p-3 text-left">Name</th> 
 <th class="p-3 text-left">Email</th>
 <th class="p-3 text-left">IBAN</th>
 <th class="p-3 text-left">VAT</th>
