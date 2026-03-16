@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('password')->nullable();
             $table->string('phone_number');
             $table->string('iban')->nullable();
-            $table->string('role', Roles::cases());
+            $table->enum('role', array_column(Roles::cases(), 'value'));
             $table->softDeletes();
             $table->timestamps();
         });

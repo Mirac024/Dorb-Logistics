@@ -2,6 +2,11 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PlannerController;
+use App\Http\Controllers\DriverController;
+use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\CompanyContactController;
+
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -10,6 +15,9 @@ Route::get('/', function () {
 Route::resource('planners', PlannerController::class)
 ->except(['show']);
 
+Route::resource('drivers', DriverController::class);
+Route::get('/companies', [CompanyController::class, 'index'])->name('companies.index');
+Route::resource('companies.contacts', CompanyContactController::class); 
 Route::get('/home', function () {
     return view('welcome');
 })->middleware(['auth'])->name('home');

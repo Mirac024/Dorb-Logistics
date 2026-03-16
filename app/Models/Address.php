@@ -22,4 +22,8 @@ class Address extends Model
                     ->withPivot(['is_primary', 'type'])
                     ->withTimestamps();
     }
+    public function users()
+    {
+        return $this->hasMany(\App\Models\User::class);
+    }
 }

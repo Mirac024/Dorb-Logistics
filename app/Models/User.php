@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+use App\Models\Company;
+
 
 class User extends Authenticatable
 {
@@ -61,4 +63,13 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Company::class);
     }
+    public function driverInformation()
+    {
+        return $this->hasOne(DriverInformation::class);
+    }
+    public function address()
+    {
+        return $this->belongsTo(Address::class);
+    }
+    
 }
