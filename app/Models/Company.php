@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Company extends Model
 {
@@ -29,5 +30,10 @@ class Company extends Model
         return $this->belongsToMany(Address::class, 'company_addresses', 'company_id', 'address_id')
                     ->withPivot(['is_primary', 'type'])
                     ->withTimestamps();
+    }
+
+    public function companyUsers(): HasMany
+    {
+        return $this->HasMany(CompanyUser::class);
     }
 }

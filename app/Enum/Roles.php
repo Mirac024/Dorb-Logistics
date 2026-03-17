@@ -7,4 +7,6 @@ enum Roles: string
     case PLANNER = 'planner';
 
     case ADMIN = 'admin';
+
+    case CUSTOMER = 'customer';
 }
