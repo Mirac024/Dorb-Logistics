@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\TruckTypeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PlannerController;
 
@@ -17,6 +18,8 @@ Route::get('/home', function () {
 Route::view('/account/two-factor-authentication', 'profile.twoFactor')
     ->middleware(['auth', 'verified'])
     ->name('profile.two-factor');
+
+Route::resource('trucktypes', TruckTypeController::class);
 
 Route::mailPreview();
 
