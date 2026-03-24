@@ -5,6 +5,7 @@ use App\Http\Controllers\PlannerController;
 use App\Http\Controllers\DriverController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CompanyContactController;
+use App\Http\Controllers\RouteController;
 
 
 
@@ -15,9 +16,12 @@ Route::get('/', function () {
 Route::resource('planners', PlannerController::class)
 ->except(['show']);
 
+Route::resource('routes', RouteController::class)
+    ->only(['create',]);
+
 Route::resource('drivers', DriverController::class);
 Route::get('/companies', [CompanyController::class, 'index'])->name('companies.index');
-Route::resource('companies.contacts', CompanyContactController::class); 
+Route::resource('companies.contacts', CompanyContactController::class);
 Route::get('/home', function () {
     return view('welcome');
 })->middleware(['auth'])->name('home');
