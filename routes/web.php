@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\TruckTypeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PlannerController;
+use App\Http\Middleware\CheckAdmin;
 use App\Http\Controllers\DriverController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CompanyContactController;
@@ -13,8 +15,10 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::resource('planners', PlannerController::class)
-->except(['show']);
+/*Route::middleware([CheckAdmin::class])->group(function (){*/
+    Route::resource('planners', PlannerController::class)
+        ->except(['show']);
+/*});*/
 
 Route::resource('routes', RouteController::class)
     ->only(['create', 'store']);
@@ -29,6 +33,8 @@ Route::get('/home', function () {
 Route::view('/account/two-factor-authentication', 'profile.twoFactor')
     ->middleware(['auth', 'verified'])
     ->name('profile.two-factor');
+
+Route::resource('trucktypes', TruckTypeController::class);
 
 Route::mailPreview();
 
