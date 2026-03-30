@@ -2,15 +2,17 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
+use App\Models\Address;
+use App\Models\Company;
+use App\Models\Order;
 use App\Models\User;
+use Database\Factories\AddressFactory;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
 use App\Models\DriverInformation;
 use App\Models\TruckType;
 use App\Models\Truck;
-use App\Models\Company;
-use App\Models\Address;
 use App\Models\CompanyAddress;
-use App\Models\Order;
 use Carbon\Carbon;
 use App\Enum\Roles;
 
