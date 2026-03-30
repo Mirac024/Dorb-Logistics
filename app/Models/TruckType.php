@@ -6,5 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class TruckType extends Model
 {
-    //
+    protected $fillable = [
+        'name',
+        'capacity',
+        'license_type',
+        'hasTrailer',
+    ];
 }

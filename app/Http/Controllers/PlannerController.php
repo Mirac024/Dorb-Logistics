@@ -10,6 +10,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Nembie\IbanRule\ValidIban;
 
 class PlannerController extends Controller
 {
@@ -35,7 +36,7 @@ class PlannerController extends Controller
             'last_name' => 'required|max:255',
             'email' => 'required|email|max:255|unique:users',
             'phone_number' => 'required|numeric',
-            'iban' => 'required|max:20',
+            'iban' => ['required', new ValidIban()],
         ]);
 
         try {
@@ -49,7 +50,7 @@ class PlannerController extends Controller
             $user->role = Roles::PLANNER;
             $user->save();
 
-            Password::sendResetLink(['email' => $validated->email]);
+            Password::sendResetLink(['email' => $validated['email']]);
         } catch (\Exception $exception) {
             return redirect()->route('planners.create')->with('error', $exception->getMessage());
         }

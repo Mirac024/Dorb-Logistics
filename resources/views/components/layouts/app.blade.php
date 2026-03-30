@@ -7,26 +7,26 @@
     <title>{{ $title ?? config('app.name') }}</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    {!! ToastMagic::styles() !!}
 </head>
 <body class="h-full antialiased text-gray-900">
-<div class="min-h-screen flex flex-col">
-    <header class="border-b border-gray-200 bg-white/80 backdrop-blur">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-            <a href="/" class="text-lg font-semibold tracking-tight text-gray-900">
-                {{ config('app.name') }}
-            </a>
+    <div class="min-h-screen flex flex-col">
+        <header class="border-b border-gray-200 bg-white/80 backdrop-blur">
+            <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+                <a href="/" class="text-lg font-semibold tracking-tight text-gray-900">
+                    {{ config('app.name') }}
+                </a>
 
-            <nav class="flex items-center gap-6 text-sm font-medium">
-                <a href="/" class="text-gray-600 transition hover:text-indigo-600">Home</a>
-                <a href="/login" class="text-gray-600 transition hover:text-indigo-600">Login</a>
-                <a href="/register" class="text-indigo-600">Register</a>
-            </nav>
-        </div>
-    </header>
+                <x-layouts.navbar />
+            </div>
+        </header>
 
-    <main class="flex flex-1 items-center justify-center px-6 py-12">
-        {{ $slot }}
-    </main>
-</div>
+        <main class="flex-1 px-6 py-12">
+            <div class="mx-auto w-full max-w-7xl">
+                {{ $slot }}
+            </div>
+        </main>
+    </div>
+    {!! ToastMagic::scripts() !!}
 </body>
 </html>

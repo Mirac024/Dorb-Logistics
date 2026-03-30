@@ -1,15 +1,15 @@
-@extends('layout/app')
-<div class="p-6">
-    <div class="mb-4">
-        <a href="planners/create"
-           class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-4 py-2 rounded-lg shadow transition">
-            <span class="text-lg font-bold">+</span>
-            Nieuwe Planner
-        </a>
-    </div>
+<x-layouts.app>
+    <div class="p-6">
+        <div class="mb-4">
+            <a href="planners/create"
+               class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-4 py-2 rounded-lg shadow transition">
+                <span class="text-lg font-bold">+</span>
+                Nieuwe Planner
+            </a>
+        </div>
 
-    <div class="overflow-x-auto">
-        <table class="min-w-full border border-gray-200 rounded-lg overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="min-w-full border border-gray-200 rounded-lg overflow-hidden">
 
             <thead class="bg-gray-100 text-gray-700 text-sm uppercase tracking-wider">
             <tr>
@@ -28,28 +28,32 @@
             @forelse($planners as $planner)
                 <tr>
 
-                    <td class="px-6 py-4 font-medium text-gray-900">
-                        {{ $planner->first_name }}
-                    </td>
+                        <td class="px-6 py-4 font-medium text-gray-900">
+                            {{ $planner->first_name }}
+                        </td>
 
-                    <td class="px-6 py-4 text-gray-700">
-                        {{ $planner->infix }}
-                    </td>
+                        <td class="px-6 py-4 text-gray-700">
+                            {{ $planner->infix }}
+                        </td>
 
-                    <td class="px-6 py-4 text-gray-700">
-                        {{ $planner->last_name }}
-                    </td>
+                        <td class="px-6 py-4 text-gray-700">
+                            {{ $planner->last_name }}
+                        </td>
 
-                    <td class="px-6 py-4 text-gray-700">
-                        {{ $planner->email }}
-                    </td>
+                        <td class="px-6 py-4 text-gray-700">
+                            {{ $planner->email }}
+                        </td>
 
-                    <td class="px-6 py-4 text-gray-700">
-                        {{ $planner->phone_number }}
-                    </td>
+                        <td class="px-6 py-4 text-gray-700">
+                            {{ $planner->phone_number }}
+                        </td>
 
                     <td class="px-6 py-4 text-gray-700">
                         {{ $planner->iban }}
+                    </td>
+
+                    <td class="px-6 py-4 text-gray-700">
+                        {{ $planner->created_at }}
                     </td>
 
                     <td class="px-6 py-4 text-center">

@@ -1,5 +1,5 @@
 <x-layouts.app>
-    <div class="w-full max-w-5xl">
+    <div class="mx-auto w-full max-w-5xl">
         <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
             <div class="border-b border-gray-200 px-8 py-6">
                 <h1 class="text-2xl font-semibold tracking-tight text-gray-900">
@@ -67,8 +67,7 @@
                                         value="{{ $country->iso_alpha_2 }}"
                                         {{ old('country') == $country->iso_alpha_2 ? 'selected' : '' }}
                                     >
-                                        {{ $country->official_name }}
-                                    </option>
+{{ optional($country->translate('nl'))->name }}                                    </option>
                                 @endforeach
 
                             </select>

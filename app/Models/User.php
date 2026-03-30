@@ -8,11 +8,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+use App\Models\Company;
+
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable, twoFactorAuthenticatable;
+    use HasFactory, Notifiable, TwoFactorAuthenticatable;
 
     /**
      * The attributes that are mass assignable.
@@ -27,7 +29,7 @@ class User extends Authenticatable
         'iban',
         'email',
         'password',
-        'country',
+        'remember_token',
     ];
 
     protected $guarded = [
@@ -42,6 +44,8 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'two_factor_secret',
+        'two_factor_recovery_codes',
     ];
 
     /**
@@ -61,4 +65,13 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Company::class);
     }
+    public function driverInformation()
+    {
+        return $this->hasOne(DriverInformation::class);
+    }
+    public function address()
+    {
+        return $this->belongsTo(Address::class);
+    }
+
 }

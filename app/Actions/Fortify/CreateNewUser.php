@@ -2,6 +2,7 @@
 
 namespace App\Actions\Fortify;
 
+use App\Enum\Roles;
 use App\Models\Address;
 use App\Models\Company;
 use App\Models\User;
@@ -38,6 +39,7 @@ class CreateNewUser implements CreatesNewUsers
             'company_phone' => ['required', 'string', 'max:50', Rule::unique(Company::class, 'phone_number')],
             'kvk_number' => ['required', 'string', 'max:50', Rule::unique(Company::class, 'business_id')],
             'vat_number' => ['required', 'string', 'max:50', Rule::unique(Company::class, 'vat_number')],
+            // iban validatie
 
             'first_name' => ['required', 'string', 'max:255'],
             'infix' => ['nullable', 'string', 'max:50'],
@@ -54,7 +56,7 @@ class CreateNewUser implements CreatesNewUsers
                 'email' => $input['contact_email'],
                 'phone_number' => $input['contact_phone'],
                 'password' => Hash::make(Str::random(40)),
-                'country'  => $input['country'],
+                'role' => Roles::ADMIN->value,
             ]);
 
             $company = Company::create([
