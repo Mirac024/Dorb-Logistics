@@ -17,7 +17,7 @@ Route::resource('planners', PlannerController::class)
 ->except(['show']);
 
 Route::resource('routes', RouteController::class)
-    ->only(['create',]);
+    ->only(['create', 'store']);
 
 Route::resource('drivers', DriverController::class);
 Route::get('/companies', [CompanyController::class, 'index'])->name('companies.index');

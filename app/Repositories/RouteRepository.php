@@ -2,16 +2,9 @@
 
 namespace App\Repositories;
 
-use Illuminate\Support\Facades\DB;
+use App\Models\Order;
 
 class RouteRepository
 {
-    public function GetOrders()
-    {
-        $orders = DB::table('orders')
-            ->whereDate('status', '=', 'open')
-            ->get();
 
-        return $orders;
-    }
 }

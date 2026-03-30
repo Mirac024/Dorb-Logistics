@@ -3,17 +3,92 @@
 namespace App\Http\Controllers;
 
 use App\Models\DriverInformation;
+use App\Models\Order;
+use App\Models\Route;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 
 class RouteController extends Controller
 {
+    private function formatAddress($order)
+    {
+        $address = $order->companyAddress->address;
+
+        return "{$address->street} {$address->house_number}, {$address->city}, {$address->country}";
+    }
+
     public function create()
     {
         $drivers = DriverInformation::all();
 
-        $orders = (new \App\Repositories\RouteRepository)->GetOrders();
+        $orders =  Order::where('status', '=', 'pending')->get();
 
         return view('routes.create', compact('drivers', 'orders'));
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'driver_id' => 'required|exists:driver_information,id',
+            'orders' => 'required|array|min:1',
+            'orders.*' => 'exists:orders,id',
+            'date' => 'required|date',
+        ]);
+
+        $orders = Order::with('companyAddress.address')
+            ->whereIn('id', $validated['orders'])
+            ->get()
+            ->values();
+
+        $addresses = $orders->map(function ($order) {
+            $a = $order->companyAddress->address;
+
+            return "{$a->street} {$a->house_number}, {$a->city}, {$a->country}";
+        });
+
+        $origin = env('OUR_ADDRESS');
+
+        $response = Http::get('https://maps.googleapis.com/maps/api/directions/json', [
+            'origin' => $origin,
+            'destination' => $origin,
+            'waypoints' => 'optimize:true|' . $addresses->implode('|'),
+            'key' => env('GOOGLE_MAPS_API_KEY'),
+        ]);
+
+        $data = $response->json();
+
+        $route = Route::create([
+            'driver_information_id' => $validated['driver_id'],
+            'truck_id' => 1,
+            'planner_id' => auth()->id(),
+            'starts_at' => $validated['date'],
+        ]);
+
+        if (empty($data['routes'][0])) {
+
+            foreach ($orders as $index => $order) {
+                $route->orders()->attach($order->id, [
+                    'sequence' => $index + 1,
+                ]);
+            }
+
+            return back()->with('warning', 'Route aangemaakt zonder optimalisatie');
+        }
+
+        $routeData = $data['routes'][0];
+
+        $optimized = $routeData['waypoint_order'];
+
+        foreach ($optimized as $index => $orderIndex) {
+            $route->orders()->attach($orders[$orderIndex]->id, [
+                'sequence' => $index + 1,
+            ]);
+        }
+
+        Order::whereIn('id', $validated['orders'])
+            ->update(['status' => 'planned']);
+
+        return redirect()->back()->with('success', 'Route aangemaakt');
     }
 }
