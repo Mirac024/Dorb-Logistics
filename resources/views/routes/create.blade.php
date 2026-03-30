@@ -59,7 +59,8 @@
                 </div>
             </div>
 
-            <!-- Submit -->
+            <input type="hidden" name="planner_id" value="{{ auth()->id() }}">
+
             <div class="pt-4">
                 <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold">
                     Route aanmaken

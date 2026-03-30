@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Models\Route;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 
 class RouteController extends Controller
@@ -61,7 +62,7 @@ class RouteController extends Controller
         $route = Route::create([
             'driver_information_id' => $validated['driver_id'],
             'truck_id' => 1,
-            'planner_id' => auth()->id(),
+            'planner_id' => Auth::id(),
             'starts_at' => $validated['date'],
         ]);
 
