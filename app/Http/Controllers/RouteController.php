@@ -77,6 +77,7 @@ class RouteController extends Controller
             return back()->with('warning', 'Route aangemaakt zonder optimalisatie');
         }
 
+
         $routeData = $data['routes'][0];
 
         $optimized = $routeData['waypoint_order'];
