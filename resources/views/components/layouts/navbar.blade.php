@@ -12,11 +12,13 @@
 
         @if ($role === 'customer')
             <a href="/dashboard" class="text-gray-600 transition hover:text-indigo-600">Dashboard</a>
-            <a href="{{ route('profile.two-factor') }}" class="text-gray-600 transition hover:text-indigo-600">2FA</a>
         @elseif ($role === 'admin')
             <a href="/planners" class="text-gray-600 transition hover:text-indigo-600">Planners</a>
+            <a href="/trucks" class="text-gray-600 transition hover:text-indigo-600">Vrachtwagens</a>
+            <a href="/trucktypes" class="text-gray-600 transition hover:text-indigo-600">Vrachtwagen types</a>
         @endif
 
+        <a href="{{ route('profile.two-factor') }}" class="text-gray-600 transition hover:text-indigo-600">2FA</a>
         <form method="POST" action="/logout" class="inline">
             @csrf
             <button type="submit" class="text-gray-600 transition hover:text-indigo-600">Logout</button>

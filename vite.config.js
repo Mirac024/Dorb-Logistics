@@ -8,6 +8,9 @@ export default defineConfig({
         port: 5173,
         strictPort: true,
         origin: 'https://dorb-logistics.ddev.site:5173',
+        cors: {
+            origin: 'https://dorb-logistics.ddev.site',
+        },
         hmr: {
             host: 'dorb-logistics.ddev.site',
             protocol: 'wss',

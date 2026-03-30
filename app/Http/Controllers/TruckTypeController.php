@@ -23,7 +23,7 @@ class TruckTypeController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|unique:truck_types,name',
-            'capacity' => 'required|integer',
+            'capacity' => 'required|integer|min:1',
             'license_type' => 'required|in:C,D',
             'hasTrailer' => 'nullable|boolean',
         ]);
@@ -51,7 +51,7 @@ class TruckTypeController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|unique:truck_types,name,' . $trucktype->id,
-            'capacity' => 'required|integer',
+            'capacity' => 'required|integer|min:1',
             'license_type' => 'required|in:C,D',
             'hasTrailer' => 'nullable|boolean',
         ]);
