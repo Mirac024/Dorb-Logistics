@@ -22,7 +22,9 @@ class PlannerController extends Controller
 
     public function create()
     {
+
         return view ('planners.create');
+
     }
 
     public function store(Request $request)
