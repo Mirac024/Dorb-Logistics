@@ -7,13 +7,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Truck extends Model
 {
-    protected $fillable = [
-        'license_plate',
-        'truck_type_id',
-    ];
+    protected $fillable = ['truck_type_id', 'license_plate'];
 
-    public function truckType(): BelongsTo
-    {
-        return $this->belongsTo(TruckType::class);
-    }
+    public function truckType()
+{
+    return $this->belongsTo(TruckType::class);
+}
 }
