@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enum\Roles;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -25,13 +26,14 @@ class UserFactory extends Factory
     {
         return [
             'first_name' => fake()->name(),
-            'infix' => fake()->title(),
-            'last_name' => fake()->lastName(),
+            'infix' => fake()->name(),
+            'last_name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'password' => static::$password ??= Hash::make('password'),
+            'remember_token' => Str::random(10),
             'phone_number' => fake()->phoneNumber(),
             'iban' => fake()->iban(),
-            'remember_token' => Str::random(10),
+            'role' => Roles::CUSTOMER->value,
         ];
     }
 

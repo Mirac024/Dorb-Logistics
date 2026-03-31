@@ -1,13 +1,14 @@
 <?php
 
-use App\Http\Controllers\TruckController;
 use App\Http\Controllers\TruckTypeController;
+use App\Http\Controllers\TruckController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PlannerController;
 use App\Http\Middleware\CheckAdmin;
 use App\Http\Controllers\DriverController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CompanyContactController;
+use App\Http\Controllers\RouteController;
 
 
 
@@ -19,6 +20,9 @@ Route::get('/', function () {
     Route::resource('planners', PlannerController::class)
         ->except(['show']);
 /*});*/
+
+Route::resource('routes', RouteController::class)
+    ->only(['create', 'store']);
 Route::middleware(['auth', '2fa.enforced'])->group(function () {
     Route::resource('planners', PlannerController::class)
         ->except(['show']);
