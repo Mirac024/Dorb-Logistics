@@ -50,7 +50,7 @@
                 <option value="">-- Selecteer locatie --</option>
                 @foreach ($addresses as $address)
                     <option value="{{ $address->id }}" {{ old('company_address_id') == $address->id ? 'selected' : '' }}>
-                        {{ $address->address->street }} {{ $address->address->house_number }}{{ $address->address->house_number_suffix }}, {{ $address->address->city }}
+                        {{ $address->street }} {{ $address->house_number }}{{ $address->house_number_suffix }}, {{ $address->city }}
                     </option>
                 @endforeach
             </select>

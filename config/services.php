@@ -23,6 +23,7 @@ return [
     ],
     'google' => [
     'maps_key' => env('GOOGLE_MAPS_API_KEY'),
+    'maps_key_2' => env('GOOGLE_MAPS_API_KEY_2'),
 ],
 
     'ses' => [

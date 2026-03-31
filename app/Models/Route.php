@@ -9,7 +9,7 @@ class Route extends Model
     protected $fillable = [
         'driver_information_id',
         'truck_id',
-        'planner+_id',
+        'planner_id',
         'starts_at'
     ];
 

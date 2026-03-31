@@ -12,16 +12,17 @@
             <table class="min-w-full border border-gray-200 rounded-lg overflow-hidden">
 
             <thead class="bg-gray-100 text-gray-700 text-sm uppercase tracking-wider">
-            <tr>
-                <th class="px-6 py-3 text-left">Voornaam</th>
-                <th class="px-6 py-3 text-left">TUssenvoegsel</th>
-                <th class="px-6 py-3 text-left">Achternaam</th>
-                <th class="px-6 py-3 text-left">email</th>
-                <th class="px-6 py-3 text-left">telefoonummer</th>
-                <th class="px-6 py-3 text-left">iban</th>
-                <th class="px-6 py-3 text-left">Aaanp.</th>
-                <th class="px-6 py-3 text-left">Verwij.</th>
-            </tr>
+                <tr>
+                    <th>Voornaam</th>
+                    <th>Tussenvoegsel</th>
+                    <th>Achternaam</th>
+                    <th>Email</th>
+                    <th>Telefoonnummer</th>
+                    <th>IBAN</th>
+                    <th>Aangemaakt op</th>
+                    <th>Bewerken</th>
+                    <th>Verwijderen</th>
+                </tr>
             </thead>
 
             <tbody class="divide-y divide-gray-200">
@@ -79,14 +80,15 @@
                     </td>
 
                 </tr>
-            @empty
-                <tr>
-                    <td colspan="9" class="px-6 py-4 text-center text-gray-500">
-                        Geen planners gevonden.
-                    </td>
-                </tr>
-            @endforelse
+                @empty
+                    <tr>
+                        <td colspan="9" class="px-6 py-4 text-center text-gray-500">
+                            Geen planners gevonden.
+                        </td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
     </div>
 </div>
+</x-layouts.app>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Company;
 use App\Models\Order;
 use App\Models\Invoice;
 use App\Models\CompanyAddress;
@@ -39,10 +40,8 @@ class OrderController extends Controller
     {
         $companyId  = auth()->user()->companies()->first()->id;
         $maxPallets = $this->maxPallets();
-
-        $addresses = CompanyAddress::with('address')
-            ->where('company_id', '!=', $companyId)
-            ->get();
+        $company = Company::find($companyId);
+        $addresses = $company->addresses;
 
         return view('orders.create', compact('addresses', 'maxPallets'));
     }
@@ -93,7 +92,7 @@ class OrderController extends Controller
 
             $response = Http::withHeaders([
                 'Content-Type'     => 'application/json',
-                'X-Goog-Api-Key'   => config('services.google.maps_key'),
+                'X-Goog-Api-Key'   => config('services.google.maps_key_2'),
                 'X-Goog-FieldMask' => 'routes.distanceMeters',
             ])->post('https://routes.googleapis.com/directions/v2:computeRoutes', [
                 'origin'      => ['address' => $originAddress],

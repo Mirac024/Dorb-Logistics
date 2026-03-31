@@ -11,7 +11,8 @@
         <a href="/" class="text-gray-600 transition hover:text-indigo-600">Home</a>
 
         @if ($role === 'customer')
-            <a href="/dashboard" class="text-gray-600 transition hover:text-indigo-600">Dashboard</a>
+            <a href="/orders" class="text-gray-600 transition hover:text-indigo-600">Bestellingen</a>
+            <a href="/invoices" class="text-gray-600 transition hover:text-indigo-600">Facturen</a>
         @elseif ($role === 'admin')
             <a href="/planners" class="text-gray-600 transition hover:text-indigo-600">Planners</a>
             <a href="/trucks" class="text-gray-600 transition hover:text-indigo-600">Vrachtwagens</a>

@@ -29,7 +29,7 @@ class Company extends Model
     {
         // Addresses are related via the company_addresses pivot table (company_id, address_id)
         return $this->belongsToMany(Address::class, 'company_addresses', 'company_id', 'address_id')
-                    ->withPivot(['is_primary', 'type'])
+                    ->withPivot(['is_primary'])
                     ->withTimestamps();
     }
 }
