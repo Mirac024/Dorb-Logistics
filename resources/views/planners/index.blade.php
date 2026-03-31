@@ -11,22 +11,23 @@
         <div class="overflow-x-auto">
             <table class="min-w-full border border-gray-200 rounded-lg overflow-hidden">
 
-                <thead class="bg-gray-100 text-gray-700 text-sm uppercase tracking-wider">
-                <tr>
-                    <th class="px-6 py-3 text-left">Voornaam</th>
-                    <th class="px-6 py-3 text-left">TUssenvoegsel</th>
-                    <th class="px-6 py-3 text-left">Achternaam</th>
-                    <th class="px-6 py-3 text-left">email</th>
-                    <th class="px-6 py-3 text-left">telefoonummer</th>
-                    <th class="px-6 py-3 text-left">iban</th>
-                    <th class="px-6 py-3 text-left">Aaanp.</th>
-                    <th class="px-6 py-3 text-left">Verwij.</th>
-                </tr>
-                </thead>
+            <thead class="bg-gray-100 text-gray-700 text-sm uppercase tracking-wider">
+            <tr>
+                <th class="px-6 py-3 text-left">Voornaam</th>
+                <th class="px-6 py-3 text-left">TUssenvoegsel</th>
+                <th class="px-6 py-3 text-left">Achternaam</th>
+                <th class="px-6 py-3 text-left">email</th>
+                <th class="px-6 py-3 text-left">telefoonummer</th>
+                <th class="px-6 py-3 text-left">iban</th>
+                <th class="px-6 py-3 text-left">Aaanp.</th>
+                <th class="px-6 py-3 text-left">Verwij.</th>
+            </tr>
+            </thead>
 
-                <tbody class="divide-y divide-gray-200">
-                @foreach($planners as $planner)
-                    <tr>
+            <tbody class="divide-y divide-gray-200">
+            @forelse($planners as $planner)
+                <tr>
+
                         <td class="px-6 py-4 font-medium text-gray-900">
                             {{ $planner->first_name }}
                         </td>
@@ -47,41 +48,45 @@
                             {{ $planner->phone_number }}
                         </td>
 
-                        <td class="px-6 py-4 text-gray-700">
-                            {{ $planner->iban }}
-                        </td>
+                    <td class="px-6 py-4 text-gray-700">
+                        {{ $planner->iban }}
+                    </td>
 
-                        <td class="px-6 py-4 text-center">
+                    <td class="px-6 py-4 text-gray-700">
+                        {{ $planner->created_at }}
+                    </td>
+
+                    <td class="px-6 py-4 text-center">
+                        <div class="flex justify-center items-center gap-3 whitespace-nowrap">
+                            <a href="/planners/{{ $planner->id }}/edit" class="text-blue-600 hover:text-blue-800 transform hover:scale-150 cursor-pointer transition duration-200">
+                                ✏️
+                            </a>
+                        </div>
+                    </td>
+
+                    <td class="px-6 py-4 text-center">
+                        <form method="POST" action="/planners/{{ $planner->id }}">
+                            @csrf
+                            @method('DELETE')
                             <div class="flex justify-center items-center gap-3 whitespace-nowrap">
-                                <a href="/planners/{{ $planner->id }}/edit" class="text-blue-600 hover:text-blue-800 transform hover:scale-150 cursor-pointer transition duration-200">
-                                    ✏️
-                                </a>
+                                <input type="hidden" name="id" value="{{ $planner->id }}">
+                                <button class="text-red-600 hover:text-red-800 transform hover:scale-150 cursor-pointer transition duration-200"
+                                        onclick="return confirm('Weet u het zeker dat u {{ $planner->first_name}} {{$planner->last_name}} wilt verwijderen')">
+                                    🗑️
+                                </button>
                             </div>
-                        </td>
+                        </form>
+                    </td>
 
-                        <td class="px-6 py-4 text-center">
-                            <form method="POST" action="/planners/{{ $planner->id }}">
-                                @csrf
-                                @method('DELETE')
-                                <div class="flex justify-center items-center gap-3 whitespace-nowrap">
-                                    <input type="hidden" name="id" value="{{ $planner->id }}">
-                                    <button class="text-red-600 hover:text-red-800 transform hover:scale-150 cursor-pointer transition duration-200"
-                                            onclick="return confirm('Weet u het zeker dat u {{ $planner->first_name}} {{$planner->last_name}} wilt verwijderen')">
-                                        🗑️
-                                    </button>
-                                </div>
-                            </form>
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="9" class="px-6 py-4 text-center text-gray-500">
-                            Geen planners gevonden.
-                        </td>
-                    </tr>
-                @endforelse
-                </tbody>
-            </table>
-        </div>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="9" class="px-6 py-4 text-center text-gray-500">
+                        Geen planners gevonden.
+                    </td>
+                </tr>
+            @endforelse
+            </tbody>
+        </table>
     </div>
-</x-layouts.app>
+</div>

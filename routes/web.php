@@ -4,6 +4,7 @@ use App\Http\Controllers\TruckTypeController;
 use App\Http\Controllers\TruckController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PlannerController;
+use App\Http\Middleware\CheckAdmin;
 use App\Http\Controllers\DriverController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CompanyContactController;
