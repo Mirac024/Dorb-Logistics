@@ -4,6 +4,7 @@ use App\Http\Controllers\TruckController;
 use App\Http\Controllers\TruckTypeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PlannerController;
+use App\Http\Middleware\CheckAdmin;
 use App\Http\Controllers\DriverController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CompanyContactController;
@@ -14,6 +15,10 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+/*Route::middleware([CheckAdmin::class])->group(function (){*/
+    Route::resource('planners', PlannerController::class)
+        ->except(['show']);
+/*});*/
 Route::middleware(['auth', '2fa.enforced'])->group(function () {
     Route::resource('planners', PlannerController::class)
         ->except(['show']);
