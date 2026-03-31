@@ -6,5 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Truck extends Model
 {
-    //
+    protected $fillable = ['truck_type_id', 'license_plate'];
+
+    public function truckType()
+{
+    return $this->belongsTo(TruckType::class);
+}
 }
