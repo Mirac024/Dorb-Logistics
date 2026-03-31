@@ -1,5 +1,5 @@
 <x-layouts.app>
-    <div class="w-full max-w-3xl">
+    <div class="w-full mx-auto max-w-3xl">
         <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
             <div class="border-b border-gray-200 px-8 py-6">
                 <h1 class="text-2xl font-semibold tracking-tight text-gray-900">
