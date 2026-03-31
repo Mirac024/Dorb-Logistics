@@ -33,7 +33,7 @@
         </div>
 
         <div class="flex flex-col">
-            <label class="mb-1 text-sm font-medium text-gray-700">Tussenvogsel</label>
+            <label class="mb-1 text-sm font-medium text-gray-700">Tussenvoegsel</label>
             <input
                 type="text"
                 name="infix"
