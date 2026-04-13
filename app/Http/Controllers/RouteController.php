@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Models\Route;
 use App\Models\Trailer;
 use App\Models\Truck;
+use Devrabiul\ToastMagic\Facades\ToastMagic;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
@@ -80,7 +81,9 @@ class RouteController extends Controller
                 ]);
             }
 
-            return back()->with('warning', 'Route aangemaakt zonder optimalisatie');
+            ToastMagic::success('Route aangemaakt zonder optimalisatie.');
+
+            return back();
         }
 
         $routeData = $data['routes'][0];
@@ -96,6 +99,8 @@ class RouteController extends Controller
         Order::whereIn('id', $validated['orders'])
             ->update(['status' => 'planned']);
 
-        return redirect()->back()->with('success', 'Route aangemaakt');
+        ToastMagic::success('Route aangemaakt.');
+
+        return redirect()->back();
     }
 }

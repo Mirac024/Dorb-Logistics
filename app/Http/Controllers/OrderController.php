@@ -3,11 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Company;
-use App\Models\Order;
-use App\Models\Invoice;
 use App\Models\CompanyAddress;
-use App\Models\Truck;
+use App\Models\Invoice;
+use App\Models\Order;
 use App\Models\Route;
+use App\Models\Truck;
+use Devrabiul\ToastMagic\Facades\ToastMagic;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 
@@ -22,7 +23,7 @@ class OrderController extends Controller
         return Truck::with('truckType')
             ->whereNotIn('id', $busyTruckIds)
             ->get()
-            ->sum(fn($truck) => $truck->truckType->capacity ?? 0);
+            ->sum(fn ($truck) => $truck->truckType->capacity ?? 0);
     }
 
     public function index()
@@ -38,7 +39,7 @@ class OrderController extends Controller
 
     public function create()
     {
-        $companyId  = auth()->user()->companies()->first()->id;
+        $companyId = auth()->user()->companies()->first()->id;
         $maxPallets = $this->maxPallets();
         $company = Company::find($companyId);
         $addresses = $company->addresses;
@@ -48,11 +49,11 @@ class OrderController extends Controller
 
     public function confirm(Request $request)
     {
-        $max  = $this->maxPallets();
+        $max = $this->maxPallets();
 
         $data = $request->validate([
-            'delivery_date'      => 'required|date|after:today',
-            'quantity'           => "required|integer|min:1|max:{$max}",
+            'delivery_date' => 'required|date|after:today',
+            'quantity' => "required|integer|min:1|max:{$max}",
             'company_address_id' => 'required|exists:company_addresses,id',
         ], [
             'quantity.max' => "Er zijn maximaal {$max} pallets beschikbaar.",
@@ -60,7 +61,7 @@ class OrderController extends Controller
 
         return view('orders.confirm', [
             ...$data,
-            'address'     => CompanyAddress::with('address')->find($data['company_address_id']),
+            'address' => CompanyAddress::with('address')->find($data['company_address_id']),
             'max_pallets' => $max,
         ]);
     }
@@ -70,66 +71,67 @@ class OrderController extends Controller
         $max = $this->maxPallets();
 
         $data = $request->validate([
-            'delivery_date'      => 'required|date|after:today',
-            'quantity'           => "required|integer|min:1|max:{$max}",
+            'delivery_date' => 'required|date|after:today',
+            'quantity' => "required|integer|min:1|max:{$max}",
             'company_address_id' => 'required|exists:company_addresses,id',
         ], [
             'quantity.max' => "Er zijn maximaal {$max} pallets beschikbaar.",
         ]);
 
-        $companyId   = auth()->user()->companies()->first()->id;
+        $companyId = auth()->user()->companies()->first()->id;
         $destination = CompanyAddress::with('address')->find($data['company_address_id']);
-        $origin      = CompanyAddress::with('address')
-                        ->where('company_id', $companyId)
-                        ->first();
+        $origin = CompanyAddress::with('address')
+            ->where('company_id', $companyId)
+            ->first();
 
         $travelDistance = 0;
-        $price          = 0;
+        $price = 0;
 
         if ($origin && $destination) {
-            $originAddress      = $origin->address->street . ' ' . $origin->address->house_number . ', ' . $origin->address->city;
-            $destinationAddress = $destination->address->street . ' ' . $destination->address->house_number . ', ' . $destination->address->city;
+            $originAddress = $origin->address->street.' '.$origin->address->house_number.', '.$origin->address->city;
+            $destinationAddress = $destination->address->street.' '.$destination->address->house_number.', '.$destination->address->city;
 
             $response = Http::withHeaders([
-                'Content-Type'     => 'application/json',
-                'X-Goog-Api-Key'   => config('services.google.maps_key_2'),
+                'Content-Type' => 'application/json',
+                'X-Goog-Api-Key' => config('services.google.maps_key_2'),
                 'X-Goog-FieldMask' => 'routes.distanceMeters',
             ])->post('https://routes.googleapis.com/directions/v2:computeRoutes', [
-                'origin'      => ['address' => $originAddress],
+                'origin' => ['address' => $originAddress],
                 'destination' => ['address' => $destinationAddress],
-                'travelMode'               => 'DRIVE',
-                'routingPreference'        => 'TRAFFIC_UNAWARE',
+                'travelMode' => 'DRIVE',
+                'routingPreference' => 'TRAFFIC_UNAWARE',
                 'computeAlternativeRoutes' => false,
-                'languageCode'             => 'nl',
-                'units'                    => 'METRIC',
+                'languageCode' => 'nl',
+                'units' => 'METRIC',
             ]);
 
             if ($response->ok()) {
-                $meters         = $response->json('routes.0.distanceMeters') ?? 0;
+                $meters = $response->json('routes.0.distanceMeters') ?? 0;
                 $travelDistance = (int) round($meters / 1000);
-                $price          = $travelDistance * self::PRICE_PER_KM;
+                $price = $travelDistance * self::PRICE_PER_KM;
             }
         }
 
         $order = Order::create([
             ...$data,
-            'company_id'      => $companyId,
-            'status'          => 'pending',
+            'company_id' => $companyId,
+            'status' => 'pending',
             'travel_distance' => $travelDistance,
-            'price'           => $price,
+            'price' => $price,
         ]);
 
-        $invoiceNumber = 'FACT-' . now()->year . '-' . str_pad($order->id, 5, '0', STR_PAD_LEFT);
+        $invoiceNumber = 'FACT-'.now()->year.'-'.str_pad($order->id, 5, '0', STR_PAD_LEFT);
 
         Invoice::create([
-            'order_id'       => $order->id,
-            'company_id'     => $companyId,
+            'order_id' => $order->id,
+            'company_id' => $companyId,
             'invoice_number' => $invoiceNumber,
-            'status'         => 'unpaid',
+            'status' => 'unpaid',
         ]);
 
-        return redirect()->route('orders.show', $order)
-            ->with('success', 'Bestelling geplaatst!');
+        ToastMagic::success('Bestelling geplaatst!');
+
+        return redirect()->route('orders.show', $order);
     }
 
     public function show(Order $order)

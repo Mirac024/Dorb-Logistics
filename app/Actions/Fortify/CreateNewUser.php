@@ -20,11 +20,16 @@ class CreateNewUser implements CreatesNewUsers
     /**
      * Validate and create a newly registered user.
      *
-     * @param array<string, string> $input
+     * @param  array<string, string>  $input
+     *
      * @throws ValidationException
      */
     public function create(array $input): User
     {
+        if (isset($input['bank_account'])) {
+            $input['bank_account'] = preg_replace('/\s+/', '', (string) $input['bank_account']);
+        }
+
         Validator::make($input, [
             'company_name' => ['required', 'string', 'max:255'],
             'company_email' => ['required', 'string', 'email', 'max:255', Rule::unique(Company::class, 'email')],
