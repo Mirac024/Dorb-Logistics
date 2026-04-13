@@ -5,7 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\DriverInformation;
 use App\Models\Order;
 use App\Models\Route;
-use Carbon\Carbon;
+use App\Models\Trailer;
+use App\Models\Truck;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
@@ -22,16 +23,20 @@ class RouteController extends Controller
     public function create()
     {
         $drivers = DriverInformation::all();
+        $trucks = Truck::all();
+        $trailers = Trailer::all();
 
-        $orders =  Order::where('status', '=', 'pending')->get();
+        $orders = Order::where('status', '=', 'pending')->get();
 
-        return view('routes.create', compact('drivers', 'orders'));
+        return view('routes.create', compact('drivers', 'trucks', 'trailers', 'orders'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
             'driver_id' => 'required|exists:driver_information,id',
+            'truck_id' => 'required|exists:trucks,id',
+            'trailer_id' => 'nullable|exists:trailers,id',
             'orders' => 'required|array|min:1',
             'orders.*' => 'exists:orders,id',
             'date' => 'required|date',
@@ -53,7 +58,7 @@ class RouteController extends Controller
         $response = Http::get('https://maps.googleapis.com/maps/api/directions/json', [
             'origin' => $origin,
             'destination' => $origin,
-            'waypoints' => 'optimize:true|' . $addresses->implode('|'),
+            'waypoints' => 'optimize:true|'.$addresses->implode('|'),
             'key' => env('GOOGLE_MAPS_API_KEY'),
         ]);
 
@@ -61,7 +66,8 @@ class RouteController extends Controller
 
         $route = Route::create([
             'driver_information_id' => $validated['driver_id'],
-            'truck_id' => 1,
+            'truck_id' => $validated['truck_id'],
+            'trailer_id' => $validated['trailer_id'] ?? null,
             'planner_id' => Auth::id(),
             'starts_at' => $validated['date'],
         ]);
@@ -76,7 +82,6 @@ class RouteController extends Controller
 
             return back()->with('warning', 'Route aangemaakt zonder optimalisatie');
         }
-
 
         $routeData = $data['routes'][0];
 

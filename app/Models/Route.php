@@ -10,13 +10,13 @@ class Route extends Model
         'driver_information_id',
         'truck_id',
         'planner_id',
-        'starts_at'
+        'starts_at',
+        'trailer_id',
     ];
 
     protected $guarded = [
-        'status'
+        'status',
     ];
-
 
     public function orders()
     {

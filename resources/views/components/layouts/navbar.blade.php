@@ -16,6 +16,7 @@
         @elseif ($role === 'admin')
             <a href="/planners" class="text-gray-600 transition hover:text-indigo-600">Planners</a>
             <a href="/trucks" class="text-gray-600 transition hover:text-indigo-600">Vrachtwagens</a>
+            <a href="/trailers" class="text-gray-600 transition hover:text-indigo-600">Trailers</a>
             <a href="/trucktypes" class="text-gray-600 transition hover:text-indigo-600">Vrachtwagen types</a>
         @endif
 

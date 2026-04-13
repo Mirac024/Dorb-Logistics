@@ -6,8 +6,7 @@
         <form method="POST" action="/routes" class="bg-white shadow-xl rounded-2xl p-6 space-y-6 w-full">
             @csrf
 
-            <!-- Chauffeur en datum -->
-            <div class="grid md:grid-cols-2 gap-4">
+            <div class="grid md:grid-cols-4 gap-4">
                 <div>
                     <label class="block text-sm font-medium mb-1">Chauffeur</label>
                     <select name="driver_id" required class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500">
@@ -15,6 +14,30 @@
                         @foreach($drivers as $driver)
                             <option value="{{ $driver->id }}">
                                 {{ $driver->user->first_name }} {{ $driver->user->last_name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-1">Vrachtwagen</label>
+                    <select name="truck_id" required class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500">
+                        <option value="">-- Kies vrachtwagen --</option>
+                        @foreach($trucks as $truck)
+                            <option value="{{ $truck->id }}" {{ old('truck_id') == $truck->id ? 'selected' : '' }}>
+                                {{ $truck->license_plate }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-1">Trailer</label>
+                    <select name="trailer_id" class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500">
+                        <option value="">-- Geen trailer --</option>
+                        @foreach($trailers as $trailer)
+                            <option value="{{ $trailer->id }}" {{ old('trailer_id') == $trailer->id ? 'selected' : '' }}>
+                                {{ $trailer->license_plate }}
                             </option>
                         @endforeach
                     </select>

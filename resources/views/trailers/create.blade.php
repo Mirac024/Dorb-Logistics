@@ -1,0 +1,61 @@
+<x-layouts.app>
+    <div class="mx-auto w-full max-w-5xl">
+        <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+            <div class="border-b border-gray-200 px-8 py-6">
+                <h1 class="text-2xl font-semibold tracking-tight text-gray-900">
+                    Nieuwe trailer
+                </h1>
+                <p class="mt-2 text-sm text-gray-600">
+                    Voeg een nieuwe trailer toe aan het systeem.
+                </p>
+            </div>
+
+            <form method="POST" action="{{ route('trailers.store') }}" class="px-8 py-6">
+                @csrf
+
+                @if ($errors->any())
+                    <div class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                        <p class="font-medium">Er zijn fouten gevonden:</p>
+                        <ul class="mt-2 list-disc pl-5">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    <div>
+                        <label for="license_plate" class="mb-1 block text-sm font-semibold text-gray-700">
+                            Kenteken
+                        </label>
+                        <input
+                            id="license_plate"
+                            name="license_plate"
+                            type="text"
+                            value="{{ old('license_plate') }}"
+                            required
+                            class="w-full rounded-xl border border-gray-300 px-4 py-3 text-base shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        >
+                    </div>
+                </div>
+
+                <div class="mt-8 flex items-center justify-between">
+                    <a
+                        href="{{ route('trailers.index') }}"
+                        class="text-sm font-medium text-gray-600 transition hover:text-indigo-600"
+                    >
+                        Terug naar overzicht
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="inline-flex items-center rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                    >
+                        Opslaan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</x-layouts.app>

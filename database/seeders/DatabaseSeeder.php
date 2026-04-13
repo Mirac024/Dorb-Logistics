@@ -2,19 +2,16 @@
 
 namespace Database\Seeders;
 
+use App\Enum\Roles;
 use App\Models\Address;
 use App\Models\Company;
-use App\Models\CompanyUser;
+use App\Models\CompanyAddress;
+use App\Models\DriverInformation;
 use App\Models\Order;
-use App\Models\User;
 use App\Models\Truck;
 use App\Models\TruckType;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\User;
 use Illuminate\Database\Seeder;
-use App\Models\DriverInformation;
-use App\Models\CompanyAddress;
-use Carbon\Carbon;
-use App\Enum\Roles;
 
 class DatabaseSeeder extends Seeder
 {
@@ -28,7 +25,7 @@ class DatabaseSeeder extends Seeder
             'first_name' => 'Admin',
             'infix' => 'Admin',
             'last_name' => 'admin',
-            'phone_number' =>  '0629140945',
+            'phone_number' => '0629140945',
             'password' => bcrypt('password'),
             'iban' => '14141414141',
             'email' => 'admin@test.com',
@@ -39,33 +36,33 @@ class DatabaseSeeder extends Seeder
             'first_name' => 'User',
             'infix' => 'User',
             'last_name' => 'User',
-            'phone_number' =>  '0629140945',
+            'phone_number' => '0629140945',
             'password' => bcrypt('password'),
             'iban' => '14141414141',
             'email' => 'customer@test.com',
-            'role' => Roles::CUSTOMER
+            'role' => Roles::CUSTOMER,
         ]);
 
         User::create([
             'first_name' => 'Planner',
             'infix' => 'planner',
             'last_name' => 'planner',
-            'phone_number' =>  '0629140945',
+            'phone_number' => '0629140945',
             'password' => bcrypt('password'),
             'iban' => '14141414141',
             'email' => 'planner@test.com',
-            'role' => Roles::PLANNER
+            'role' => Roles::PLANNER,
         ]);
 
         User::create([
             'first_name' => 'Driver',
             'infix' => 'Driver',
             'last_name' => 'Driver',
-            'phone_number' =>  '0629140945',
+            'phone_number' => '0629140945',
             'password' => bcrypt('password'),
             'iban' => '14141414141',
             'email' => 'driver@test.com',
-            'role' => Roles::DRIVER
+            'role' => Roles::DRIVER,
         ]);
 
         $user1 = User::create([
@@ -111,7 +108,6 @@ class DatabaseSeeder extends Seeder
             'name' => 'Medium Truck',
             'capacity' => 3000,
             'license_type' => 'C',
-            'hasTrailer' => false,
         ]);
 
         $truck = Truck::create([
@@ -158,7 +154,7 @@ class DatabaseSeeder extends Seeder
                 'status' => 'pending',
                 'travel_distance' => 12000,
                 'price' => 150,
-                'quantity' => 7
+                'quantity' => 7,
             ],
             [
                 'company_address_id' => 2,
@@ -166,7 +162,7 @@ class DatabaseSeeder extends Seeder
                 'status' => 'pending',
                 'travel_distance' => 8000,
                 'price' => 100,
-                'quantity' => 9
+                'quantity' => 9,
             ],
             [
                 'company_address_id' => 3,
@@ -174,7 +170,7 @@ class DatabaseSeeder extends Seeder
                 'status' => 'pending',
                 'travel_distance' => 15000,
                 'price' => 200,
-                'quantity' => 12
+                'quantity' => 12,
             ],
             [
                 'company_address_id' => 4,
@@ -182,7 +178,7 @@ class DatabaseSeeder extends Seeder
                 'status' => 'pending',
                 'travel_distance' => 20000,
                 'price' => 250,
-                'quantity' => 15
+                'quantity' => 15,
             ],
             [
                 'company_address_id' => 5,
@@ -190,7 +186,7 @@ class DatabaseSeeder extends Seeder
                 'status' => 'pending',
                 'travel_distance' => 5000,
                 'price' => 80,
-                'quantity' => 4
+                'quantity' => 4,
             ],
         ]);
     }

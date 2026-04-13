@@ -11,6 +11,7 @@ class TruckTypeController extends Controller
     public function index()
     {
         $types = TruckType::paginate(10);
+
         return view('truckTypes.index')->with('types', $types);
     }
 
@@ -25,10 +26,7 @@ class TruckTypeController extends Controller
             'name' => 'required|unique:truck_types,name',
             'capacity' => 'required|integer|min:1',
             'license_type' => 'required|in:C,D',
-            'hasTrailer' => 'nullable|boolean',
         ]);
-
-        $validated['hasTrailer'] = $request->has('hasTrailer');
 
         TruckType::create($validated);
 
@@ -50,10 +48,9 @@ class TruckTypeController extends Controller
     public function update(Request $request, TruckType $trucktype)
     {
         $validated = $request->validate([
-            'name' => 'required|unique:truck_types,name,' . $trucktype->id,
+            'name' => 'required|unique:truck_types,name,'.$trucktype->id,
             'capacity' => 'required|integer|min:1',
             'license_type' => 'required|in:C,D',
-            'hasTrailer' => 'nullable|boolean',
         ]);
 
         $trucktype->update($validated);
