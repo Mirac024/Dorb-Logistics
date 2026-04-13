@@ -87,7 +87,7 @@ class PlannerController extends Controller
                 Rule::unique('users')->ignore($user->id),
             ],
             'phone_number' => 'required|numeric',
-            'iban' => 'required|max:20',
+            'iban' => ['required', new ValidIban],
         ]);
 
         $user->first_name = $validated['first_name'];
