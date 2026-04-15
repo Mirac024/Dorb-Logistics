@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\User;
 use App\Models\DriverInformation;
+use App\Models\User;
+use Devrabiul\ToastMagic\Facades\ToastMagic;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
 class DriverController extends Controller
 {
-
     public function index()
     {
         $drivers = User::where('role', 'driver')
@@ -19,12 +19,10 @@ class DriverController extends Controller
         return view('drivers.index', compact('drivers'));
     }
 
-
     public function create()
     {
         return view('drivers.create');
     }
-
 
     public function store(Request $request)
     {
@@ -72,7 +70,6 @@ class DriverController extends Controller
             ->with('success', 'Chauffeur succesvol toegevoegd');
     }
 
-
     public function edit($id)
     {
         $driver = User::where('role', 'driver')
@@ -81,7 +78,6 @@ class DriverController extends Controller
 
         return view('drivers.edit', compact('driver'));
     }
-
 
     public function update(Request $request, $id)
     {
@@ -130,7 +126,6 @@ class DriverController extends Controller
             ->with('success', 'Chauffeur succesvol bijgewerkt');
     }
 
-
     public function destroy($id)
     {
         $user = User::where('role', 'driver')
@@ -143,5 +138,4 @@ class DriverController extends Controller
         return redirect()->route('drivers.index')
             ->with('success', 'Chauffeur verwijderd');
     }
-
 }

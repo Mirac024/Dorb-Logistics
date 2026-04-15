@@ -1,17 +1,17 @@
 <?php
 
-use App\Http\Controllers\TruckTypeController;
-use App\Http\Controllers\TruckController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PlannerController;
-use App\Http\Middleware\CheckAdmin;
-use App\Http\Controllers\DriverController;
-use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CompanyContactController;
+use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\DriverController;
+use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\ManagerOrderController;
 use App\Http\Controllers\OrderController;
-use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\PlannerController;
 use App\Http\Controllers\RouteController;
+use App\Http\Controllers\TrailerController;
+use App\Http\Controllers\TruckController;
+use App\Http\Controllers\TruckTypeController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
@@ -57,6 +57,7 @@ Route::middleware(['auth', '2fa.enforced'])->group(function () {
 
     Route::resource('trucktypes', TruckTypeController::class);
     Route::resource('trucks', TruckController::class);
+    Route::resource('trailers', TrailerController::class);
 
     Route::get('/home', function () {
         return view('welcome');

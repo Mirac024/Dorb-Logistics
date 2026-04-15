@@ -16,7 +16,6 @@ return new class extends Migration
             $table->string('name');
             $table->integer('capacity');
             $table->enum('license_type', ['C', 'D']);
-            $table->boolean('hasTrailer')->default(false);
             $table->softDeletes();
             $table->timestamps();
         });

@@ -1,29 +1,34 @@
-<nav class="flex items-center gap-6 text-sm font-medium">
+@auth
+    @php $role = auth()->user()->role; @endphp
+@endauth
+
+<ul class="app-menu menu list-none w-full gap-1 rounded-lg p-2 text-sm font-medium text-gray-700">
     @guest
-        <a href="/" class="text-gray-600 transition hover:text-indigo-600">Home</a>
-        <a href="/login" class="text-gray-600 transition hover:text-indigo-600">Login</a>
-        <a href="/register" class="text-gray-600 transition hover:text-indigo-600">Register</a>
+        <li><a href="/" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Home</a></li>
+        <li><a href="/login" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Login</a></li>
+        <li><a href="/register" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Register</a></li>
     @endguest
 
     @auth
-        @php $role = auth()->user()->role; @endphp
-
-        <a href="/" class="text-gray-600 transition hover:text-indigo-600">Home</a>
+        <li><a href="/" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Home</a></li>
 
         @if ($role === 'customer')
-            <a href="/orders" class="text-gray-600 transition hover:text-indigo-600">Bestellingen</a>
-            <a href="/invoices" class="text-gray-600 transition hover:text-indigo-600">Facturen</a>
+            <li><a href="/orders" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Bestellingen</a></li>
+            <li><a href="/invoices" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Facturen</a></li>
         @elseif ($role === 'admin')
-            <a href="/planners" class="text-gray-600 transition hover:text-indigo-600">Planners</a>
-            <a href="/drivers" class="text-gray-600 transition hover:text-indigo-600">chauffeurs</a>
-            <a href="/trucks" class="text-gray-600 transition hover:text-indigo-600">Vrachtwagens</a>
-            <a href="/trucktypes" class="text-gray-600 transition hover:text-indigo-600">Vrachtwagen types</a>
+            <li><a href="/planners" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Planners</a></li>
+            <li><a href="/drivers" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Chauffeurs</a></li>
+            <li><a href="/trucks" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Vrachtwagens</a></li>
+            <li><a href="/trailers" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Trailers</a></li>
+            <li><a href="/trucktypes" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Vrachtwagen types</a></li>
         @endif
 
-        <a href="{{ route('profile.two-factor') }}" class="text-gray-600 transition hover:text-indigo-600">2FA</a>
-        <form method="POST" action="/logout" class="inline">
-            @csrf
-            <button type="submit" class="text-gray-600 transition hover:text-indigo-600">Logout</button>
-        </form>
+        <li><a href="{{ route('profile.two-factor') }}" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">2FA</a></li>
+        <li>
+            <form method="POST" action="/logout">
+                @csrf
+                <button type="submit" class="w-full rounded-lg px-3 py-2 text-left transition hover:bg-indigo-50 hover:text-indigo-700">Logout</button>
+            </form>
+        </li>
     @endauth
-</nav>
+</ul>

@@ -203,7 +203,6 @@ return [
         'name' => 'naam',
         'capacity' => 'capaciteit',
         'license_type' => 'rijbewijstype',
-        'hasTrailer' => 'heeft aanhanger',
 
         'first_name' => 'voornaam',
         'infix' => 'tussenvoegsel',
