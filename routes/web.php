@@ -27,7 +27,12 @@ Route::resource('planners', PlannerController::class)
     ->except(['show']);
 
 Route::resource('routes', RouteController::class)
-    ->only(['create', 'store']);
+    ->only(['index', 'create', 'store'])
+    ->middleware(['auth']);
+
+Route::delete('routes/{route}', [RouteController::class, 'destroy'])
+    ->name('routes.destroy')
+    ->middleware(['auth', 'planner']);
 
 Route::get('manager/orders', [ManagerOrderController::class, 'index'])
     ->name('manager.orders.index');

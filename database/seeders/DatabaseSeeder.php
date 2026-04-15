@@ -96,9 +96,18 @@ class DatabaseSeeder extends Seeder
         // -------------------------
         // 2️⃣ Driver information
         // -------------------------
-        $driver = DriverInformation::create([
+        $driverInfoSeed = DriverInformation::create([
             'user_id' => $driverUser->id,
-            'license' => 'C',
+            'licenses' => ['B', 'C'],
+            'license_number' => 'TEST-001',
+            'license_expiry_date' => '2030-01-01',
+        ]);
+
+        $driverInfoMain = DriverInformation::create([
+            'user_id' => User::where('email', 'driver@test.com')->value('id'),
+            'licenses' => ['B', 'C'],
+            'license_number' => 'TEST-002',
+            'license_expiry_date' => '2030-01-01',
         ]);
 
         // -------------------------
@@ -219,21 +228,52 @@ class DatabaseSeeder extends Seeder
         $addr4 = Address::create(['street' => 'Grote Markt', 'house_number' => '1',  'postal_code' => '9712HN', 'city' => 'Groningen', 'country' => 'NL']);
         $addr5 = Address::create(['street' => 'Neude',       'house_number' => '5',  'postal_code' => '3512AD', 'city' => 'Utrecht',   'country' => 'NL']);
 
-        CompanyAddress::create(['company_id' => $company->id, 'address_id' => $addr1->id, 'is_primary' => true]);
-        CompanyAddress::create(['company_id' => $company->id, 'address_id' => $addr2->id, 'is_primary' => false]);
-        CompanyAddress::create(['company_id' => $company->id, 'address_id' => $addr3->id, 'is_primary' => false]);
-        CompanyAddress::create(['company_id' => $company->id, 'address_id' => $addr4->id, 'is_primary' => false]);
-        CompanyAddress::create(['company_id' => $company->id, 'address_id' => $addr5->id, 'is_primary' => false]);
+        $companyAddresses = [];
+        $companyAddresses[] = CompanyAddress::create(['company_id' => $company->id, 'address_id' => $addr1->id, 'is_primary' => true]);
+        $companyAddresses[] = CompanyAddress::create(['company_id' => $company->id, 'address_id' => $addr2->id, 'is_primary' => false]);
+        $companyAddresses[] = CompanyAddress::create(['company_id' => $company->id, 'address_id' => $addr3->id, 'is_primary' => false]);
+        $companyAddresses[] = CompanyAddress::create(['company_id' => $company->id, 'address_id' => $addr4->id, 'is_primary' => false]);
+        $companyAddresses[] = CompanyAddress::create(['company_id' => $company->id, 'address_id' => $addr5->id, 'is_primary' => false]);
 
         $company->users()->attach($user1->id);
         $company->users()->attach($customer->id);
 
-        Order::insert([
-            ['company_id' => $company->id, 'company_address_id' => $addr1->id, 'delivery_date' => now()->addDay(),    'status' => 'pending', 'travel_distance' => 12000, 'price' => 150, 'quantity' => 7],
-            ['company_id' => $company->id, 'company_address_id' => $addr2->id, 'delivery_date' => now()->addDays(2), 'status' => 'pending', 'travel_distance' => 8000,  'price' => 100, 'quantity' => 9],
-            ['company_id' => $company->id, 'company_address_id' => $addr3->id, 'delivery_date' => now()->addDays(3), 'status' => 'pending', 'travel_distance' => 15000, 'price' => 200, 'quantity' => 12],
-            ['company_id' => $company->id, 'company_address_id' => $addr4->id, 'delivery_date' => now()->addDays(1), 'status' => 'pending', 'travel_distance' => 20000, 'price' => 250, 'quantity' => 15],
-            ['company_id' => $company->id, 'company_address_id' => $addr5->id, 'delivery_date' => now()->addDays(4), 'status' => 'pending', 'travel_distance' => 5000,  'price' => 80,  'quantity' => 4],
+        $order1 = Order::create(['company_id' => $company->id, 'company_address_id' => $companyAddresses[0]->id, 'delivery_date' => now()->addDay(),    'status' => 'in_progress', 'travel_distance' => 12000, 'price' => 150, 'quantity' => 7]);
+        $order2 = Order::create(['company_id' => $company->id, 'company_address_id' => $companyAddresses[1]->id, 'delivery_date' => now()->addDays(2),  'status' => 'in_progress', 'travel_distance' => 8000,  'price' => 100, 'quantity' => 9]);
+        $order3 = Order::create(['company_id' => $company->id, 'company_address_id' => $companyAddresses[2]->id, 'delivery_date' => now()->addDays(3),  'status' => 'pending',     'travel_distance' => 15000, 'price' => 200, 'quantity' => 12]);
+        $order4 = Order::create(['company_id' => $company->id, 'company_address_id' => $companyAddresses[3]->id, 'delivery_date' => now()->subDay(),    'status' => 'completed',   'travel_distance' => 20000, 'price' => 250, 'quantity' => 15]);
+        $order5 = Order::create(['company_id' => $company->id, 'company_address_id' => $companyAddresses[4]->id, 'delivery_date' => now()->subDays(3),  'status' => 'completed',   'travel_distance' => 5000,  'price' => 80,  'quantity' => 4]);
+
+        // -------------------------
+        // Test routes voor driver@test.com
+        // -------------------------
+        $routeVandaag = \App\Models\Route::create([
+            'driver_information_id' => $driverInfoMain->id,
+            'truck_id'              => $truck->id,
+            'planner_id'            => User::where('email', 'planner@test.com')->value('id'),
+            'starts_at'             => now()->toDateString(),
+            'status'                => 'planned',
         ]);
+        $routeVandaag->orders()->attach($order1->id, ['sequence' => 1]);
+        $routeVandaag->orders()->attach($order2->id, ['sequence' => 2]);
+
+        $routeToekomst = \App\Models\Route::create([
+            'driver_information_id' => $driverInfoMain->id,
+            'truck_id'              => $truck->id,
+            'planner_id'            => User::where('email', 'planner@test.com')->value('id'),
+            'starts_at'             => now()->addDays(3)->toDateString(),
+            'status'                => 'planned',
+        ]);
+        $routeToekomst->orders()->attach($order3->id, ['sequence' => 1]);
+
+        $routeVerleden = \App\Models\Route::create([
+            'driver_information_id' => $driverInfoMain->id,
+            'truck_id'              => $truck->id,
+            'planner_id'            => User::where('email', 'planner@test.com')->value('id'),
+            'starts_at'             => now()->subDays(2)->toDateString(),
+            'status'                => 'completed',
+        ]);
+        $routeVerleden->orders()->attach($order4->id, ['sequence' => 1]);
+        $routeVerleden->orders()->attach($order5->id, ['sequence' => 2]);
     }
 }
