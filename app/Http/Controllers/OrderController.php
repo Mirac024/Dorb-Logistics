@@ -14,7 +14,22 @@ use Illuminate\Support\Facades\Http;
 
 class OrderController extends Controller
 {
-    const PRICE_PER_KM = 2;
+    private const COUNTRY_SURCHARGE = [
+        'NL' => 0,
+        'DE' => 25,
+        'BE' => 15,
+        'LU' => 20,
+    ];
+
+    private function pricePerKm(int $quantity): float
+    {
+        return match(true) {
+            $quantity === 1      => 0.50,
+            $quantity <= 3       => 0.45,
+            $quantity <= 5       => 0.40,
+            default              => 0.35,
+        };
+    }
 
     private function maxPallets(): int
     {
@@ -28,7 +43,13 @@ class OrderController extends Controller
 
     public function index()
     {
-        $companyId = auth()->user()->companies()->first()->id;
+        $company = auth()->user()->companies()->first();
+
+        if (!$company) {
+            return redirect()->back()->with('error', 'Je bent niet gekoppeld aan een bedrijf.');
+        }
+
+        $companyId = $company->id;
 
         $orders = Order::where('company_id', $companyId)
             ->latest()
@@ -39,10 +60,15 @@ class OrderController extends Controller
 
     public function create()
     {
-        $companyId = auth()->user()->companies()->first()->id;
+        $company = auth()->user()->companies()->first();
+
+        if (!$company) {
+            return redirect()->back()->with('error', 'Je bent niet gekoppeld aan een bedrijf.');
+        }
+
+        $companyId  = $company->id;
         $maxPallets = $this->maxPallets();
-        $company = Company::find($companyId);
-        $addresses = $company->addresses;
+        $addresses  = CompanyAddress::with('address', 'company')->get();
 
         return view('orders.create', compact('addresses', 'maxPallets'));
     }
@@ -52,8 +78,8 @@ class OrderController extends Controller
         $max = $this->maxPallets();
 
         $data = $request->validate([
-            'delivery_date' => 'required|date|after:today',
-            'quantity' => "required|integer|min:1|max:{$max}",
+            'delivery_date'      => 'required|date|after:' . now()->addDays(2)->toDateString(),
+            'quantity'           => "required|integer|min:1|max:{$max}",
             'company_address_id' => 'required|exists:company_addresses,id',
         ], [
             'quantity.max' => "Er zijn maximaal {$max} pallets beschikbaar.",
@@ -71,14 +97,20 @@ class OrderController extends Controller
         $max = $this->maxPallets();
 
         $data = $request->validate([
-            'delivery_date' => 'required|date|after:today',
-            'quantity' => "required|integer|min:1|max:{$max}",
+            'delivery_date'      => 'required|date|after:' . now()->addDays(2)->toDateString(),
+            'quantity'           => "required|integer|min:1|max:{$max}",
             'company_address_id' => 'required|exists:company_addresses,id',
         ], [
             'quantity.max' => "Er zijn maximaal {$max} pallets beschikbaar.",
         ]);
 
-        $companyId = auth()->user()->companies()->first()->id;
+        $company = auth()->user()->companies()->first();
+
+        if (!$company) {
+            return redirect()->back()->with('error', 'Je bent niet gekoppeld aan een bedrijf.');
+        }
+
+        $companyId   = $company->id;
         $destination = CompanyAddress::with('address')->find($data['company_address_id']);
         $origin = CompanyAddress::with('address')
             ->where('company_id', $companyId)
@@ -108,7 +140,9 @@ class OrderController extends Controller
             if ($response->ok()) {
                 $meters = $response->json('routes.0.distanceMeters') ?? 0;
                 $travelDistance = (int) round($meters / 1000);
-                $price = $travelDistance * self::PRICE_PER_KM;
+                $ratePerKm      = $this->pricePerKm((int) $data['quantity']);
+                $surcharge      = self::COUNTRY_SURCHARGE[$destination->address->country] ?? 0;
+                $price          = ($travelDistance * $ratePerKm * (int) $data['quantity']) + $surcharge;
             }
         }
 

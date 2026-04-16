@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             '2fa.enforced' => EnsureTwoFactorEnabled::class,
+            'planner'      => \App\Http\Middleware\CheckPlanner::class,
         ]);
 
         $middleware->web(append: [

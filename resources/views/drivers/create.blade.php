@@ -69,30 +69,104 @@ class="w-full border border-gray-300 rounded-lg p-3">
 </div>
 
 
-<h3 class="text-xl font-semibold mb-4" style="color:#328586;">
+<h3 class="text-xl font-semibold mb-2" style="color:#328586;">
 Rijbewijs
 </h3>
+
+<p class="text-sm text-gray-500 mb-4">
+Rijbewijs <strong>B</strong> is verplicht om bij ons te werken.
+Rijbewijs <strong>BE</strong> is vereist om een aanhanger te rijden.
+</p>
+
+<div class="mb-6">
+<label class="block font-semibold mb-3">Rijbewijs categorieën * <span class="text-sm font-normal text-gray-500">(meerdere mogelijk)</span></label>
+
+@php
+$licenseCategories = [
+    'Personenauto' => [
+        'B'   => 'B — Personenauto',
+        'BE'  => 'BE — Personenauto met aanhanger',
+        'B96' => 'B96 — Personenauto met zware aanhanger (tot 4250 kg)',
+    ],
+    'Motorfiets' => [
+        'AM' => 'AM — Bromfiets / scooter',
+        'A1' => 'A1 — Lichte motorfiets (tot 125 cc)',
+        'A2' => 'A2 — Middelzware motorfiets',
+        'A'  => 'A — Motorfiets (onbeperkt)',
+    ],
+    'Vrachtwagen' => [
+        'C1'  => 'C1 — Lichte vrachtwagen (tot 7500 kg)',
+        'C1E' => 'C1E — Lichte vrachtwagen met aanhanger',
+        'C'   => 'C — Vrachtwagen',
+        'CE'  => 'CE — Vrachtwagen met aanhanger',
+    ],
+    'Bus' => [
+        'D1'  => 'D1 — Kleine bus (tot 16 personen)',
+        'D1E' => 'D1E — Kleine bus met aanhanger',
+        'D'   => 'D — Bus',
+        'DE'  => 'DE — Bus met aanhanger',
+    ],
+    'Overig' => [
+        'T' => 'T — Trekker / landbouwvoertuig',
+        'G' => 'G — Motorrijtuig met beperkte snelheid',
+    ],
+];
+$oldLicenses = old('licenses', []);
+@endphp
+
+@foreach ($licenseCategories as $group => $types)
+<div class="mb-4">
+<p class="text-sm font-semibold text-gray-600 uppercase tracking-wide mb-2">{{ $group }}</p>
+<div class="grid grid-cols-2 gap-2">
+@foreach ($types as $value => $label)
+<label class="flex items-center gap-2 p-2 border rounded-lg cursor-pointer hover:bg-gray-50
+    {{ in_array($value, $oldLicenses) ? 'border-[#328586] bg-[#f0fafa]' : 'border-gray-200' }}
+    {{ $value === 'B' ? 'font-semibold' : '' }}">
+<input type="checkbox"
+    name="licenses[]"
+    value="{{ $value }}"
+    {{ in_array($value, $oldLicenses) ? 'checked' : '' }}
+    class="w-4 h-4 accent-[#328586]">
+<span class="text-sm">{{ $label }}</span>
+@if ($value === 'B')
+<span class="ml-auto text-xs text-white px-1.5 py-0.5 rounded" style="background:#328586;">Verplicht</span>
+@endif
+@if ($value === 'BE')
+<span class="ml-auto text-xs text-white px-1.5 py-0.5 rounded" style="background:#e08a00;">Aanhanger</span>
+@endif
+</label>
+@endforeach
+</div>
+</div>
+@endforeach
+
+@error('licenses')
+<p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+@enderror
+</div>
+
 
 <div class="grid grid-cols-2 gap-6 mb-10">
 
 <div>
-<label class="block font-semibold mb-1">Rijbewijs type *</label>
+<label class="block font-semibold mb-1">Rijbewijsnummer *</label>
+<input type="text"
+name="license_number"
+value="{{ old('license_number') }}"
+placeholder="bijv. 1234567890"
+class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-[#328586] focus:outline-none">
+</div>
 
-<select name="license"
-class="w-full border border-gray-300 rounded-lg p-3">
-
-<option value="">Selecteer</option>
-
-<option value="C" {{ old('license') == 'C' ? 'selected' : '' }}>
-C
-</option>
-
-<option value="D" {{ old('license') == 'D' ? 'selected' : '' }}>
-D
-</option>
-
-</select>
-
+<div>
+<label class="block font-semibold mb-1">Vervaldatum rijbewijs *</label>
+<input type="date"
+name="license_expiry_date"
+value="{{ old('license_expiry_date') }}"
+min="{{ now()->toDateString() }}"
+class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-[#328586] focus:outline-none">
+@error('license_expiry_date')
+<p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+@enderror
 </div>
 
 </div>

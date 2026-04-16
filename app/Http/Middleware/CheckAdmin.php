@@ -16,7 +16,7 @@ class CheckAdmin
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (!$request->user() || !$request->user()->hasRole(Roles::ADMIN)) {
+        if (!$request->user() || $request->user()->role !== Roles::ADMIN->value) {
 
             return redirect()->back()->with('error', 'U heeft geen toegang tot deze pagina');
         }

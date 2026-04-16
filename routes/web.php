@@ -27,15 +27,15 @@ Route::resource('planners', PlannerController::class)
     ->except(['show']);
 
 Route::resource('routes', RouteController::class)
-    ->only(['create', 'store']);
+    ->only(['index', 'create', 'store'])
+    ->middleware(['auth']);
 
-Route::post('orders/confirm', [OrderController::class, 'confirm'])
-    ->name('orders.confirm');
+Route::delete('routes/{route}', [RouteController::class, 'destroy'])
+    ->name('routes.destroy')
+    ->middleware(['auth', 'planner']);
 
 Route::get('manager/orders', [ManagerOrderController::class, 'index'])
     ->name('manager.orders.index');
-
-Route::resource('orders', OrderController::class);
 
 /*
 |--------------------------------------------------------------------------
@@ -44,6 +44,11 @@ Route::resource('orders', OrderController::class);
 */
 
 Route::middleware(['auth', '2fa.enforced'])->group(function () {
+
+    Route::post('orders/confirm', [OrderController::class, 'confirm'])
+        ->name('orders.confirm');
+
+    Route::resource('orders', OrderController::class);
 
     Route::resource('planners', PlannerController::class)
         ->except(['show']);

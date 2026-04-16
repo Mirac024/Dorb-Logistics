@@ -32,7 +32,7 @@ class DatabaseSeeder extends Seeder
             'role' => Roles::ADMIN,
         ]);
 
-        User::create([
+        $customer = User::create([
             'first_name' => 'User',
             'infix' => 'User',
             'last_name' => 'User',
@@ -96,9 +96,18 @@ class DatabaseSeeder extends Seeder
         // -------------------------
         // 2️⃣ Driver information
         // -------------------------
-        $driver = DriverInformation::create([
+        $driverInfoSeed = DriverInformation::create([
             'user_id' => $driverUser->id,
-            'license' => 'C',
+            'licenses' => ['B', 'C'],
+            'license_number' => 'TEST-001',
+            'license_expiry_date' => '2030-01-01',
+        ]);
+
+        $driverInfoMain = DriverInformation::create([
+            'user_id' => User::where('email', 'driver@test.com')->value('id'),
+            'licenses' => ['B', 'C'],
+            'license_number' => 'TEST-002',
+            'license_expiry_date' => '2030-01-01',
         ]);
 
         // -------------------------
@@ -129,65 +138,142 @@ class DatabaseSeeder extends Seeder
             'contact_person_id' => $user1->id,
         ]);
 
-        Address::insert([
-            ['street' => 'Damstraat', 'house_number' => '1', 'postal_code' => '1012JS', 'city' => 'Amsterdam', 'country' => 'NL'],
-            ['street' => 'Coolsingel', 'house_number' => '50', 'postal_code' => '3011AD', 'city' => 'Rotterdam', 'country' => 'NL'],
-            ['street' => 'Markt', 'house_number' => '10', 'postal_code' => '5611EC', 'city' => 'Eindhoven', 'country' => 'NL'],
-            ['street' => 'Grote Markt', 'house_number' => '1', 'postal_code' => '9712HN', 'city' => 'Groningen', 'country' => 'NL'],
-            ['street' => 'Neude', 'house_number' => '5', 'postal_code' => '3512AD', 'city' => 'Utrecht', 'country' => 'NL'],
+        // -------------------------
+        // 5️⃣ Arnhem bedrijf
+        // -------------------------
+        $contactArnhem = User::create([
+            'first_name' => 'Thomas',
+            'infix' => 'van',
+            'last_name' => 'Rijn',
+            'phone_number' => '0612345699',
+            'password' => bcrypt('password'),
+            'iban' => 'NL91ABNA0417164300',
+            'email' => 'thomas@dorb-arnhem.nl',
+            'role' => Roles::CUSTOMER,
         ]);
 
-        CompanyAddress::insert([
-            ['company_id' => $company->id, 'address_id' => 1, 'is_primary' => true],
-            ['company_id' => $company->id, 'address_id' => 2, 'is_primary' => false],
-            ['company_id' => $company->id, 'address_id' => 3, 'is_primary' => false],
-            ['company_id' => $company->id, 'address_id' => 4, 'is_primary' => false],
-            ['company_id' => $company->id, 'address_id' => 5, 'is_primary' => false],
+        $companyArnhem = Company::create([
+            'name' => 'DORB Arnhem BV',
+            'email' => 'info@dorb-arnhem.nl',
+            'country' => 'NL',
+            'iban' => 'NL91ABNA0417164300',
+            'vat_number' => 'NL856234789B01',
+            'business_id' => '67234891',
+            'phone_number' => '0264512378',
+            'contact_person_id' => $contactArnhem->id,
         ]);
+
+        $addressArnhem = Address::create([
+            'street' => 'Kronenburgsingel',
+            'house_number' => '2',
+            'postal_code' => '6831GM',
+            'city' => 'Arnhem',
+            'province' => 'Gelderland',
+            'country' => 'NL',
+        ]);
+
+        CompanyAddress::create([
+            'company_id' => $companyArnhem->id,
+            'address_id' => $addressArnhem->id,
+            'is_primary' => true,
+        ]);
+
+        $companyArnhem->users()->attach($contactArnhem->id);
+
+        // -------------------------
+        // 6️⃣ Eindhoven bedrijf
+        // -------------------------
+        $contactEindhoven = User::create([
+            'first_name' => 'Lisa',
+            'infix' => 'de',
+            'last_name' => 'Groot',
+            'phone_number' => '0401234567',
+            'password' => bcrypt('password'),
+            'iban' => 'NL20INGB0001234567',
+            'email' => 'lisa@dorb-eindhoven.nl',
+            'role' => Roles::CUSTOMER,
+        ]);
+
+        $companyEindhoven = Company::create([
+            'name' => 'DORB Eindhoven BV',
+            'email' => 'info@dorb-eindhoven.nl',
+            'country' => 'NL',
+            'iban' => 'NL20INGB0001234567',
+            'vat_number' => 'NL123987456B01',
+            'business_id' => '58391024',
+            'phone_number' => '0401234567',
+            'contact_person_id' => $contactEindhoven->id,
+        ]);
+
+        $addressEindhoven = Address::create([
+            'street' => 'Vestdijk',
+            'house_number' => '51',
+            'postal_code' => '5611CA',
+            'city' => 'Eindhoven',
+            'province' => 'Noord-Brabant',
+            'country' => 'NL',
+        ]);
+
+        CompanyAddress::create([
+            'company_id' => $companyEindhoven->id,
+            'address_id' => $addressEindhoven->id,
+            'is_primary' => true,
+        ]);
+
+        $companyEindhoven->users()->attach($contactEindhoven->id);
+
+        $addr1 = Address::create(['street' => 'Damstraat',   'house_number' => '1',  'postal_code' => '1012JS', 'city' => 'Amsterdam', 'country' => 'NL']);
+        $addr2 = Address::create(['street' => 'Coolsingel',  'house_number' => '50', 'postal_code' => '3011AD', 'city' => 'Rotterdam', 'country' => 'NL']);
+        $addr3 = Address::create(['street' => 'Markt',       'house_number' => '10', 'postal_code' => '5611EC', 'city' => 'Eindhoven', 'country' => 'NL']);
+        $addr4 = Address::create(['street' => 'Grote Markt', 'house_number' => '1',  'postal_code' => '9712HN', 'city' => 'Groningen', 'country' => 'NL']);
+        $addr5 = Address::create(['street' => 'Neude',       'house_number' => '5',  'postal_code' => '3512AD', 'city' => 'Utrecht',   'country' => 'NL']);
+
+        $companyAddresses = [];
+        $companyAddresses[] = CompanyAddress::create(['company_id' => $company->id, 'address_id' => $addr1->id, 'is_primary' => true]);
+        $companyAddresses[] = CompanyAddress::create(['company_id' => $company->id, 'address_id' => $addr2->id, 'is_primary' => false]);
+        $companyAddresses[] = CompanyAddress::create(['company_id' => $company->id, 'address_id' => $addr3->id, 'is_primary' => false]);
+        $companyAddresses[] = CompanyAddress::create(['company_id' => $company->id, 'address_id' => $addr4->id, 'is_primary' => false]);
+        $companyAddresses[] = CompanyAddress::create(['company_id' => $company->id, 'address_id' => $addr5->id, 'is_primary' => false]);
 
         $company->users()->attach($user1->id);
+        $company->users()->attach($customer->id);
 
-        Order::insert([
-            [
-                'company_address_id' => 1,
-                'delivery_date' => now()->addDay(),
-                'status' => 'pending',
-                'travel_distance' => 12000,
-                'price' => 150,
-                'quantity' => 7,
-            ],
-            [
-                'company_address_id' => 2,
-                'delivery_date' => now()->addDays(2),
-                'status' => 'pending',
-                'travel_distance' => 8000,
-                'price' => 100,
-                'quantity' => 9,
-            ],
-            [
-                'company_address_id' => 3,
-                'delivery_date' => now()->addDays(3),
-                'status' => 'pending',
-                'travel_distance' => 15000,
-                'price' => 200,
-                'quantity' => 12,
-            ],
-            [
-                'company_address_id' => 4,
-                'delivery_date' => now()->addDays(1),
-                'status' => 'pending',
-                'travel_distance' => 20000,
-                'price' => 250,
-                'quantity' => 15,
-            ],
-            [
-                'company_address_id' => 5,
-                'delivery_date' => now()->addDays(4),
-                'status' => 'pending',
-                'travel_distance' => 5000,
-                'price' => 80,
-                'quantity' => 4,
-            ],
+        $order1 = Order::create(['company_id' => $company->id, 'company_address_id' => $companyAddresses[0]->id, 'delivery_date' => now()->addDay(),    'status' => 'in_progress', 'travel_distance' => 12000, 'price' => 150, 'quantity' => 7]);
+        $order2 = Order::create(['company_id' => $company->id, 'company_address_id' => $companyAddresses[1]->id, 'delivery_date' => now()->addDays(2),  'status' => 'in_progress', 'travel_distance' => 8000,  'price' => 100, 'quantity' => 9]);
+        $order3 = Order::create(['company_id' => $company->id, 'company_address_id' => $companyAddresses[2]->id, 'delivery_date' => now()->addDays(3),  'status' => 'pending',     'travel_distance' => 15000, 'price' => 200, 'quantity' => 12]);
+        $order4 = Order::create(['company_id' => $company->id, 'company_address_id' => $companyAddresses[3]->id, 'delivery_date' => now()->subDay(),    'status' => 'completed',   'travel_distance' => 20000, 'price' => 250, 'quantity' => 15]);
+        $order5 = Order::create(['company_id' => $company->id, 'company_address_id' => $companyAddresses[4]->id, 'delivery_date' => now()->subDays(3),  'status' => 'completed',   'travel_distance' => 5000,  'price' => 80,  'quantity' => 4]);
+
+        // -------------------------
+        // Test routes voor driver@test.com
+        // -------------------------
+        $routeVandaag = \App\Models\Route::create([
+            'driver_information_id' => $driverInfoMain->id,
+            'truck_id'              => $truck->id,
+            'planner_id'            => User::where('email', 'planner@test.com')->value('id'),
+            'starts_at'             => now()->toDateString(),
+            'status'                => 'planned',
         ]);
+        $routeVandaag->orders()->attach($order1->id, ['sequence' => 1]);
+        $routeVandaag->orders()->attach($order2->id, ['sequence' => 2]);
+
+        $routeToekomst = \App\Models\Route::create([
+            'driver_information_id' => $driverInfoMain->id,
+            'truck_id'              => $truck->id,
+            'planner_id'            => User::where('email', 'planner@test.com')->value('id'),
+            'starts_at'             => now()->addDays(3)->toDateString(),
+            'status'                => 'planned',
+        ]);
+        $routeToekomst->orders()->attach($order3->id, ['sequence' => 1]);
+
+        $routeVerleden = \App\Models\Route::create([
+            'driver_information_id' => $driverInfoMain->id,
+            'truck_id'              => $truck->id,
+            'planner_id'            => User::where('email', 'planner@test.com')->value('id'),
+            'starts_at'             => now()->subDays(2)->toDateString(),
+            'status'                => 'completed',
+        ]);
+        $routeVerleden->orders()->attach($order4->id, ['sequence' => 1]);
+        $routeVerleden->orders()->attach($order5->id, ['sequence' => 2]);
     }
 }

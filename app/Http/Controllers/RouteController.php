@@ -21,6 +21,54 @@ class RouteController extends Controller
         return "{$address->street} {$address->house_number}, {$address->city}, {$address->country}";
     }
 
+    public function destroy(Route $route)
+    {
+        if ($route->planner_id !== auth()->id()) {
+            abort(403, 'Je mag alleen je eigen routes verwijderen.');
+        }
+
+        $route->delete();
+
+        ToastMagic::success('Route verwijderd.');
+
+        return redirect()->back();
+    }
+
+    public function index(Request $request)
+    {
+        $user = auth()->user();
+
+        if ($user->role === \App\Enum\Roles::PLANNER->value) {
+            $routes = Route::with(['orders.companyAddress.address', 'driverInformation.user'])
+                ->where('planner_id', $user->id)
+                ->orderBy('starts_at', 'desc')
+                ->get();
+
+            return view('routes.planner', compact('routes'));
+        }
+
+        $driverInfo = $user->driverInformation;
+
+        if (!$driverInfo) {
+            abort(403);
+        }
+
+        $filter = $request->query('filter', 'today');
+
+        $query = Route::with(['orders.companyAddress.address', 'driverInformation'])
+            ->where('driver_information_id', $driverInfo->id);
+
+        $query = match($filter) {
+            'future'  => $query->whereDate('starts_at', '>', today()),
+            'past'    => $query->whereDate('starts_at', '<', today()),
+            default   => $query->whereDate('starts_at', today()),
+        };
+
+        $routes = $query->orderBy('starts_at')->get();
+
+        return view('routes.index', compact('routes', 'filter'));
+    }
+
     public function create()
     {
         $drivers = DriverInformation::all();
