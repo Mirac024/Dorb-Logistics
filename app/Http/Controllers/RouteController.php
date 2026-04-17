@@ -62,7 +62,6 @@ class RouteController extends Controller
         return view('routes.index', compact('routes', 'filter'));
     }
 
->>>>>>> app/Http/Controllers/RouteController.php
     public function create()
     {
         $drivers = DriverInformation::all();
@@ -141,9 +140,7 @@ class RouteController extends Controller
             return back()->with('warning', 'Route aangemaakt zonder optimalisatie');
         }
 
-
         $routeData = $data['routes'][0];
-
         $optimized = $routeData['waypoint_order'];
         $legs = $routeData['legs'];
 
