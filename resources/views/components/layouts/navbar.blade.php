@@ -14,6 +14,7 @@
 
         @if ($role === 'planner')
             <li><a href="{{ route('routes.index') }}" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Routes</a></li>
+            <li><a href="{{ route('companies.index') }}" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Bedrijven</a></li>
         @elseif ($role === 'Driver')
             <li><a href="{{ route('routes.index') }}" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Mijn routes</a></li>
         @elseif ($role === 'customer')
@@ -21,6 +22,7 @@
             <li><a href="/invoices" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Facturen</a></li>
         @elseif ($role === 'admin')
             <li><a href="/planners" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Planners</a></li>
+            <li><a href="{{ route('companies.index') }}" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Bedrijven</a></li>
             <li><a href="/drivers" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Chauffeurs</a></li>
             <li><a href="/trucks" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Vrachtwagens</a></li>
             <li><a href="/trailers" class="rounded-lg px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-700">Trailers</a></li>

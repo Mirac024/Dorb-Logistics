@@ -1,195 +1,142 @@
 <x-layouts.app>
+    <div class="w-full max-w-4xl">
+        <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+            <div class="border-b border-gray-200 px-8 py-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-semibold tracking-tight text-gray-900">Nieuwe chauffeur toevoegen</h1>
+                        <p class="mt-2 text-sm text-gray-600">Vul de gegevens in van de nieuwe chauffeur.</p>
+                    </div>
+                    <a href="{{ route('drivers.index') }}"
+                       class="inline-flex items-center rounded-xl border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50">
+                        Terug naar overzicht
+                    </a>
+                </div>
+            </div>
 
-<div class="max-w-5xl mx-auto mt-10 bg-white shadow-lg rounded-xl p-10">
+            <div class="px-8 py-6">
 
-<h2 class="text-3xl font-bold mb-8 text-center" style="color:#328586;">
-Nieuwe Chauffeur Toevoegen
-</h2>
+                @if ($errors->any())
+                    <div class="mb-6 rounded-lg border border-red-200 bg-red-50 p-4">
+                        <ul class="list-disc pl-5 text-sm text-red-700 space-y-1">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
 
-@if ($errors->any())
-<div class="mb-6 p-4 bg-red-100 border border-red-300 text-red-700 rounded-lg">
-<ul class="list-disc pl-5">
-@foreach ($errors->all() as $error)
-<li>{{ $error }}</li>
-@endforeach
-</ul>
-</div>
-@endif
+                <form method="POST" action="{{ route('drivers.store') }}" class="space-y-8">
+                    @csrf
 
-<form method="POST" action="{{ route('drivers.store') }}">
-@csrf
+                    {{-- Persoonlijke gegevens --}}
+                    <div>
+                        <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-gray-500">Persoonlijke gegevens</h2>
+                        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                            <div class="flex flex-col">
+                                <label class="mb-1 text-sm font-medium text-gray-700">Voornaam *</label>
+                                <input type="text" name="first_name" value="{{ old('first_name') }}"
+                                       class="rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                            </div>
+                            <div class="flex flex-col">
+                                <label class="mb-1 text-sm font-medium text-gray-700">Tussenvoegsel</label>
+                                <input type="text" name="infix" value="{{ old('infix') }}"
+                                       class="rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                            </div>
+                            <div class="flex flex-col">
+                                <label class="mb-1 text-sm font-medium text-gray-700">Achternaam *</label>
+                                <input type="text" name="last_name" value="{{ old('last_name') }}"
+                                       class="rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                            </div>
+                            <div class="flex flex-col">
+                                <label class="mb-1 text-sm font-medium text-gray-700">E-mailadres *</label>
+                                <input type="email" name="email" value="{{ old('email') }}"
+                                       class="rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                            </div>
+                            <div class="flex flex-col">
+                                <label class="mb-1 text-sm font-medium text-gray-700">Telefoonnummer *</label>
+                                <input type="text" name="phone_number" value="{{ old('phone_number') }}"
+                                       class="rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                            </div>
+                        </div>
+                    </div>
 
+                    {{-- Rijbewijs categorieën --}}
+                    <div>
+                        <h2 class="mb-1 text-sm font-semibold uppercase tracking-wider text-gray-500">Rijbewijs</h2>
+                        <p class="mb-4 text-sm text-gray-500">
+                            Rijbewijs <strong>B</strong> is verplicht. Rijbewijs <strong>BE</strong> is vereist voor een aanhanger.
+                        </p>
 
-<h3 class="text-xl font-semibold mb-4" style="color:#328586;">
-Persoonlijke gegevens
-</h3>
+                        @php
+                            $licenseCategories = [
+                                'Personenauto' => ['B' => 'B — Personenauto', 'BE' => 'BE — Personenauto met aanhanger', 'B96' => 'B96 — Personenauto met zware aanhanger (tot 4250 kg)'],
+                                'Motorfiets'   => ['AM' => 'AM — Bromfiets / scooter', 'A1' => 'A1 — Lichte motorfiets (tot 125 cc)', 'A2' => 'A2 — Middelzware motorfiets', 'A' => 'A — Motorfiets (onbeperkt)'],
+                                'Vrachtwagen'  => ['C1' => 'C1 — Lichte vrachtwagen (tot 7500 kg)', 'C1E' => 'C1E — Lichte vrachtwagen met aanhanger', 'C' => 'C — Vrachtwagen', 'CE' => 'CE — Vrachtwagen met aanhanger'],
+                                'Bus'          => ['D1' => 'D1 — Kleine bus (tot 16 personen)', 'D1E' => 'D1E — Kleine bus met aanhanger', 'D' => 'D — Bus', 'DE' => 'DE — Bus met aanhanger'],
+                                'Overig'       => ['T' => 'T — Trekker / landbouwvoertuig', 'G' => 'G — Motorrijtuig met beperkte snelheid'],
+                            ];
+                            $oldLicenses = old('licenses', []);
+                        @endphp
 
-<div class="grid grid-cols-2 gap-6 mb-10">
+                        <div class="space-y-4">
+                            @foreach ($licenseCategories as $group => $types)
+                                <div>
+                                    <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">{{ $group }}</p>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        @foreach ($types as $value => $label)
+                                            <label class="flex cursor-pointer items-center gap-2 rounded-lg border p-2 transition hover:bg-gray-50
+                                                {{ in_array($value, $oldLicenses) ? 'border-indigo-400 bg-indigo-50' : 'border-gray-200' }}">
+                                                <input type="checkbox" name="licenses[]" value="{{ $value }}"
+                                                       {{ in_array($value, $oldLicenses) ? 'checked' : '' }}
+                                                       class="h-4 w-4 accent-indigo-600">
+                                                <span class="text-sm {{ $value === 'B' ? 'font-semibold' : '' }}">{{ $label }}</span>
+                                                @if ($value === 'B')
+                                                    <span class="ml-auto rounded bg-indigo-600 px-1.5 py-0.5 text-xs text-white">Verplicht</span>
+                                                @endif
+                                                @if ($value === 'BE')
+                                                    <span class="ml-auto rounded bg-amber-500 px-1.5 py-0.5 text-xs text-white">Aanhanger</span>
+                                                @endif
+                                            </label>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
 
-<div>
-<label class="block font-semibold mb-1">Voornaam *</label>
-<input type="text"
-name="first_name"
-value="{{ old('first_name') }}"
-class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-[#328586] focus:outline-none">
-</div>
+                        @error('licenses')
+                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-<div>
-<label class="block font-semibold mb-1">Tussenvoegsel</label>
-<input type="text"
-name="infix"
-value="{{ old('infix') }}"
-class="w-full border border-gray-300 rounded-lg p-3">
-</div>
+                    {{-- Rijbewijsgegevens --}}
+                    <div>
+                        <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-gray-500">Rijbewijsgegevens</h2>
+                        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                            <div class="flex flex-col">
+                                <label class="mb-1 text-sm font-medium text-gray-700">Rijbewijsnummer *</label>
+                                <input type="text" name="license_number" value="{{ old('license_number') }}" placeholder="bijv. 1234567890"
+                                       class="rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                            </div>
+                            <div class="flex flex-col">
+                                <label class="mb-1 text-sm font-medium text-gray-700">Vervaldatum rijbewijs *</label>
+                                <input type="date" name="license_expiry_date" value="{{ old('license_expiry_date') }}" min="{{ now()->toDateString() }}"
+                                       class="rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                                @error('license_expiry_date')
+                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
 
-<div>
-<label class="block font-semibold mb-1">Achternaam *</label>
-<input type="text"
-name="last_name"
-value="{{ old('last_name') }}"
-class="w-full border border-gray-300 rounded-lg p-3">
-</div>
-
-<div>
-<label class="block font-semibold mb-1">E-mailadres *</label>
-<input type="email"
-name="email"
-value="{{ old('email') }}"
-class="w-full border border-gray-300 rounded-lg p-3">
-</div>
-
-<div>
-<label class="block font-semibold mb-1">Telefoonnummer *</label>
-<input type="text"
-name="phone_number"
-value="{{ old('phone_number') }}"
-class="w-full border border-gray-300 rounded-lg p-3">
-</div>
-
-</div>
-
-
-<h3 class="text-xl font-semibold mb-2" style="color:#328586;">
-Rijbewijs
-</h3>
-
-<p class="text-sm text-gray-500 mb-4">
-Rijbewijs <strong>B</strong> is verplicht om bij ons te werken.
-Rijbewijs <strong>BE</strong> is vereist om een aanhanger te rijden.
-</p>
-
-<div class="mb-6">
-<label class="block font-semibold mb-3">Rijbewijs categorieën * <span class="text-sm font-normal text-gray-500">(meerdere mogelijk)</span></label>
-
-@php
-$licenseCategories = [
-    'Personenauto' => [
-        'B'   => 'B — Personenauto',
-        'BE'  => 'BE — Personenauto met aanhanger',
-        'B96' => 'B96 — Personenauto met zware aanhanger (tot 4250 kg)',
-    ],
-    'Motorfiets' => [
-        'AM' => 'AM — Bromfiets / scooter',
-        'A1' => 'A1 — Lichte motorfiets (tot 125 cc)',
-        'A2' => 'A2 — Middelzware motorfiets',
-        'A'  => 'A — Motorfiets (onbeperkt)',
-    ],
-    'Vrachtwagen' => [
-        'C1'  => 'C1 — Lichte vrachtwagen (tot 7500 kg)',
-        'C1E' => 'C1E — Lichte vrachtwagen met aanhanger',
-        'C'   => 'C — Vrachtwagen',
-        'CE'  => 'CE — Vrachtwagen met aanhanger',
-    ],
-    'Bus' => [
-        'D1'  => 'D1 — Kleine bus (tot 16 personen)',
-        'D1E' => 'D1E — Kleine bus met aanhanger',
-        'D'   => 'D — Bus',
-        'DE'  => 'DE — Bus met aanhanger',
-    ],
-    'Overig' => [
-        'T' => 'T — Trekker / landbouwvoertuig',
-        'G' => 'G — Motorrijtuig met beperkte snelheid',
-    ],
-];
-$oldLicenses = old('licenses', []);
-@endphp
-
-@foreach ($licenseCategories as $group => $types)
-<div class="mb-4">
-<p class="text-sm font-semibold text-gray-600 uppercase tracking-wide mb-2">{{ $group }}</p>
-<div class="grid grid-cols-2 gap-2">
-@foreach ($types as $value => $label)
-<label class="flex items-center gap-2 p-2 border rounded-lg cursor-pointer hover:bg-gray-50
-    {{ in_array($value, $oldLicenses) ? 'border-[#328586] bg-[#f0fafa]' : 'border-gray-200' }}
-    {{ $value === 'B' ? 'font-semibold' : '' }}">
-<input type="checkbox"
-    name="licenses[]"
-    value="{{ $value }}"
-    {{ in_array($value, $oldLicenses) ? 'checked' : '' }}
-    class="w-4 h-4 accent-[#328586]">
-<span class="text-sm">{{ $label }}</span>
-@if ($value === 'B')
-<span class="ml-auto text-xs text-white px-1.5 py-0.5 rounded" style="background:#328586;">Verplicht</span>
-@endif
-@if ($value === 'BE')
-<span class="ml-auto text-xs text-white px-1.5 py-0.5 rounded" style="background:#e08a00;">Aanhanger</span>
-@endif
-</label>
-@endforeach
-</div>
-</div>
-@endforeach
-
-@error('licenses')
-<p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-@enderror
-</div>
-
-
-<div class="grid grid-cols-2 gap-6 mb-10">
-
-<div>
-<label class="block font-semibold mb-1">Rijbewijsnummer *</label>
-<input type="text"
-name="license_number"
-value="{{ old('license_number') }}"
-placeholder="bijv. 1234567890"
-class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-[#328586] focus:outline-none">
-</div>
-
-<div>
-<label class="block font-semibold mb-1">Vervaldatum rijbewijs *</label>
-<input type="date"
-name="license_expiry_date"
-value="{{ old('license_expiry_date') }}"
-min="{{ now()->toDateString() }}"
-class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-[#328586] focus:outline-none">
-@error('license_expiry_date')
-<p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-@enderror
-</div>
-
-</div>
-
-
-<div class="flex justify-between mt-8">
-
-<a href="{{ route('drivers.index') }}"
-class="px-6 py-3 rounded-lg text-white font-semibold"
-style="background:#328586;">
-Terug
-</a>
-
-<button type="submit"
-class="px-8 py-3 rounded-lg text-white font-semibold shadow"
-style="background:#58dd0f;">
-Chauffeur Opslaan
-</button>
-
-</div>
-
-</form>
-
-</div>
-
+                    <div class="flex justify-end pt-2">
+                        <button type="submit"
+                                class="inline-flex items-center rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                            Chauffeur opslaan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 </x-layouts.app>

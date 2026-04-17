@@ -58,6 +58,9 @@ Route::middleware(['auth', '2fa.enforced'])->group(function () {
     Route::get('/companies', [CompanyController::class, 'index'])
         ->name('companies.index');
 
+    Route::get('/companies/{company}', [CompanyController::class, 'show'])
+        ->name('companies.show');
+
     Route::resource('companies.contacts', CompanyContactController::class);
 
     Route::resource('trucktypes', TruckTypeController::class);
