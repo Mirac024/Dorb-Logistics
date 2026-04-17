@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('driver_information_id')->constrained('driver_information')->onDelete('cascade');
             $table->foreignId('truck_id')->constrained('trucks')->onDelete('cascade');
+            $table->foreignId('trailer_id')->nullable()->constrained('trailers')->onDelete('cascade');
             $table->foreignId('planner_id')->constrained('users')->onDelete('cascade');
             $table->enum('status', ['planned', 'in_progress', 'completed'])->default('planned');
             $table->dateTime('starts_at')->nullable();

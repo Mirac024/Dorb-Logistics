@@ -6,10 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class TruckType extends Model
 {
-    protected $fillable = [
-        'name',
-        'capacity',
-        'license_type',
-        'hasTrailer',
-    ];
+    protected $fillable = ['name', 'capacity', 'license_type'];
+
+    public function trucks()
+    {
+        return $this->hasMany(Truck::class);
+    }
 }

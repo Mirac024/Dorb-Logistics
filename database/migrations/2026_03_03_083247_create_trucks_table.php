@@ -17,6 +17,12 @@ return new class extends Migration
             $table->string('license_plate')->unique();
             $table->timestamps();
         });
+
+        Schema::create('trailers', function (Blueprint $table) {
+            $table->id();
+            $table->string('license_plate')->unique();
+            $table->timestamps();
+        });
     }
 
     /**
@@ -25,5 +31,6 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('trucks');
+        Schema::dropIfExists('trailers');
     }
 };

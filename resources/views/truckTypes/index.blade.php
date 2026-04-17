@@ -34,9 +34,6 @@
                             <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">
                                 Rijbewijs
                             </th>
-                            <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">
-                                Trailer
-                            </th>
                             <th class="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-500">
                                 Acties
                             </th>
@@ -56,10 +53,6 @@
 
                                 <td class="px-6 py-4 text-sm text-gray-600">
                                     {{ $type->license_type }}
-                                </td>
-
-                                <td class="px-6 py-4 text-sm text-gray-600">
-                                    {{ $type->hasTrailer ? 'Ja' : 'Nee' }}
                                 </td>
 
                                 <td class="px-6 py-4 text-right text-sm font-medium space-x-4">
@@ -84,7 +77,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="px-6 py-6 text-center text-sm text-gray-500">
+                                <td colspan="4" class="px-6 py-6 text-center text-sm text-gray-500">
                                     Geen vrachtwagentypes gevonden.
                                 </td>
                             </tr>

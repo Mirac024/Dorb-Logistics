@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->datetime('delivery_date');
-            $table->integer('amount');
             $table->foreignId('company_address_id')->constrained('company_addresses')->onDelete('cascade');
+            $table->integer('quantity');   // ← toevoegen
             $table->enum('status', ['pending', 'in_progress', 'completed'])->default('pending');
             $table->integer('travel_distance');
             $table->double('price');

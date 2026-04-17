@@ -73,19 +73,6 @@
                         </select>
                     </div>
 
-                    <div class="flex items-center gap-3 md:pt-8">
-                        <input
-                            id="hasTrailer"
-                            name="hasTrailer"
-                            type="checkbox"
-                            value="1"
-                            {{ old('hasTrailer') ? 'checked' : '' }}
-                            class="h-5 w-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
-                        >
-                        <label for="hasTrailer" class="text-sm font-semibold text-gray-700">
-                            Heeft trailer
-                        </label>
-                    </div>
                 </div>
 
                 <div class="mt-8 flex items-center justify-between">
