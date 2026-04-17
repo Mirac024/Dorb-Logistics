@@ -22,6 +22,7 @@ Route::get('/', function () {
 
 Route::resource('routes', RouteController::class)
     ->only(['create', 'store']);
+
 Route::middleware(['auth', '2fa.enforced'])->group(function () {
     Route::resource('planners', PlannerController::class)
         ->except(['show']);

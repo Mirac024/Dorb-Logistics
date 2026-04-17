@@ -6,9 +6,236 @@
 :root {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
     'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-primary: #69bb53;
+    --color-primary-hover: #5aa347;
+    --color-secondary: #2b8f95;
+    --color-secondary-hover: #237b81;
+    --color-base-100: #f8fafc;
+    --color-base-200: #eef2f5;
+    --color-base-content: #1f2937;
 }
 
 body {
     font-family: var(--font-sans);
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
 }
 
+[data-theme='dorb'] .bg-base-100 {
+    background-color: var(--color-base-100);
+}
+
+[data-theme='dorb'] .bg-base-200 {
+    background-color: var(--color-base-200);
+}
+
+[data-theme='dorb'] .app-sidebar {
+    background-color: color-mix(in srgb, var(--color-secondary) 8%, white);
+}
+
+[data-theme='dorb'] .app-mobile-header {
+    background-color: color-mix(in srgb, var(--color-secondary) 8%, white);
+}
+
+[data-theme='dorb'] .app-menu-button {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+    color: white;
+}
+
+[data-theme='dorb'] .app-menu-button:hover {
+    background-color: var(--color-secondary-hover);
+    border-color: var(--color-secondary-hover);
+    color: white;
+}
+
+[data-theme='dorb'] .app-menu {
+    background-color: color-mix(in srgb, var(--color-secondary) 6%, white);
+    border: 1px solid color-mix(in srgb, var(--color-secondary) 20%, white);
+}
+
+.drawer {
+    position: relative;
+    display: grid;
+    width: 100%;
+}
+
+.drawer-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.drawer-content {
+    grid-column-start: 1;
+    grid-row-start: 1;
+    min-height: 100vh;
+}
+
+.drawer-side {
+    grid-column-start: 1;
+    grid-row-start: 1;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+}
+
+.drawer-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgb(17 24 39 / 0.45);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.drawer-side > aside {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 18rem;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+}
+
+.drawer-toggle:checked ~ .drawer-side {
+    pointer-events: auto;
+}
+
+.drawer-toggle:checked ~ .drawer-side .drawer-overlay {
+    opacity: 1;
+}
+
+.drawer-toggle:checked ~ .drawer-side > aside {
+    transform: translateX(0);
+}
+
+@media (min-width: 1024px) {
+    .drawer.lg\:drawer-open {
+        grid-template-columns: 18rem minmax(0, 1fr);
+        grid-template-rows: minmax(100vh, auto);
+    }
+
+    .drawer.lg\:drawer-open .drawer-side {
+        position: sticky;
+        top: 0;
+        inset: auto;
+        pointer-events: auto;
+        z-index: auto;
+        grid-column-start: 1;
+        grid-row-start: 1;
+    }
+
+    .drawer.lg\:drawer-open .drawer-overlay {
+        display: none;
+    }
+
+    .drawer.lg\:drawer-open .drawer-side > aside {
+        position: static;
+        top: 0;
+        transform: translateX(0);
+        height: 100vh;
+        width: 18rem;
+    }
+
+    .drawer.lg\:drawer-open .drawer-content {
+        grid-column-start: 2;
+        grid-row-start: 1;
+    }
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    border: 1px solid rgb(209 213 219);
+    background-color: white;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgb(55 65 81);
+    transition: all 0.15s ease;
+}
+
+.btn:hover {
+    background-color: rgb(249 250 251);
+    border-color: rgb(156 163 175);
+}
+
+.menu {
+    margin: 0;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.menu li {
+    margin: 0;
+}
+
+.menu li > a,
+.menu li > form > button {
+    display: block;
+    width: 100%;
+    border-radius: 0.5rem;
+    padding: 0.625rem 0.75rem;
+    text-align: left;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+    color: rgb(55 65 81);
+    transition: all 0.15s ease;
+}
+
+.menu li > a:hover,
+.menu li > form > button:hover {
+    background-color: color-mix(in srgb, var(--color-secondary) 10%, white);
+    color: var(--color-secondary);
+}
+
+[data-theme='dorb'] .bg-indigo-600,
+[data-theme='dorb'] .bg-blue-600 {
+    background-color: var(--color-secondary) !important;
+}
+
+[data-theme='dorb'] .hover\:bg-indigo-700:hover,
+[data-theme='dorb'] .hover\:bg-blue-700:hover {
+    background-color: var(--color-secondary-hover) !important;
+}
+
+[data-theme='dorb'] .text-indigo-600,
+[data-theme='dorb'] .text-blue-600 {
+    color: var(--color-secondary) !important;
+}
+
+[data-theme='dorb'] .hover\:text-indigo-700:hover,
+[data-theme='dorb'] .hover\:text-indigo-800:hover,
+[data-theme='dorb'] .hover\:text-blue-700:hover,
+[data-theme='dorb'] .hover\:text-blue-800:hover {
+    color: var(--color-secondary-hover) !important;
+}
+
+[data-theme='dorb'] .focus\:ring-indigo-500:focus,
+[data-theme='dorb'] .focus\:ring-blue-500:focus,
+[data-theme='dorb'] .focus\:border-indigo-500:focus {
+    --tw-ring-color: var(--color-secondary) !important;
+    border-color: var(--color-secondary) !important;
+}
+
+[data-theme='dorb'] .bg-green-500,
+[data-theme='dorb'] .bg-green-600 {
+    background-color: var(--color-primary) !important;
+}
+
+[data-theme='dorb'] .hover\:bg-green-600:hover,
+[data-theme='dorb'] .hover\:bg-green-700:hover {
+    background-color: var(--color-primary-hover) !important;
+}
+
+[data-theme='dorb'] .text-green-600 {
+    color: var(--color-primary) !important;
+}
