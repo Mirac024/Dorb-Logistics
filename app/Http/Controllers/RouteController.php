@@ -37,6 +37,9 @@ class RouteController extends Controller
             'date' => 'required|date',
         ]);
 
+        $START_HOUR = 7;
+        $SERVICE_TIME_MIN = 30;
+
         $orders = Order::with('companyAddress.address')
             ->whereIn('id', $validated['orders'])
             ->get()
@@ -44,7 +47,6 @@ class RouteController extends Controller
 
         $addresses = $orders->map(function ($order) {
             $a = $order->companyAddress->address;
-
             return "{$a->street} {$a->house_number}, {$a->city}, {$a->country}";
         });
 
@@ -61,18 +63,34 @@ class RouteController extends Controller
 
         $route = Route::create([
             'driver_information_id' => $validated['driver_id'],
-            'truck_id' => 1,
+            'truck_id' => $validated['truck_id'],
+            'trailer_id' => $validated['trailer_id'] ?? null,
             'planner_id' => Auth::id(),
             'starts_at' => $validated['date'],
         ]);
 
+        $currentTime = Carbon::createFromFormat(
+            'Y-m-d H:i',
+            $validated['date'] . ' ' . $START_HOUR . ':00',
+            'Europe/Amsterdam'
+        );
+
         if (empty($data['routes'][0])) {
 
             foreach ($orders as $index => $order) {
+
+                $currentTime->addMinutes(30);
+
                 $route->orders()->attach($order->id, [
                     'sequence' => $index + 1,
+                    'arrival_time' => $currentTime->copy(),
                 ]);
+
+                $currentTime->addMinutes($SERVICE_TIME_MIN);
             }
+
+            Order::whereIn('id', $validated['orders'])
+                ->update(['status' => 'planned']);
 
             return back()->with('warning', 'Route aangemaakt zonder optimalisatie');
         }
@@ -81,11 +99,22 @@ class RouteController extends Controller
         $routeData = $data['routes'][0];
 
         $optimized = $routeData['waypoint_order'];
+        $legs = $routeData['legs'];
 
         foreach ($optimized as $index => $orderIndex) {
+
+            $leg = $legs[$index];
+
+            $currentTime->addSeconds($leg['duration']['value']);
+
+            $arrivalTime = $currentTime->copy();
+
             $route->orders()->attach($orders[$orderIndex]->id, [
                 'sequence' => $index + 1,
+                'arrival_time' => $arrivalTime,
             ]);
+
+            $currentTime->addMinutes($SERVICE_TIME_MIN);
         }
 
         Order::whereIn('id', $validated['orders'])
