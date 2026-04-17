@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\Http;
 
 class RouteController extends Controller
 {
+<<<<<<< app/Http/Controllers/RouteController.php
+=======
     private function formatAddress($order)
     {
         $address = $order->companyAddress->address;
@@ -69,6 +71,7 @@ class RouteController extends Controller
         return view('routes.index', compact('routes', 'filter'));
     }
 
+>>>>>>> app/Http/Controllers/RouteController.php
     public function create()
     {
         $drivers = DriverInformation::all();
@@ -84,12 +87,15 @@ class RouteController extends Controller
     {
         $validated = $request->validate([
             'driver_id' => 'required|exists:driver_information,id',
-            'truck_id' => 'required|exists:trucks,id',
-            'trailer_id' => 'nullable|exists:trailers,id',
             'orders' => 'required|array|min:1',
             'orders.*' => 'exists:orders,id',
             'date' => 'required|date',
         ]);
+
+        dd($request);
+
+        $START_HOUR = 7;
+        $SERVICE_TIME_MIN = 30;
 
         $orders = Order::with('companyAddress.address')
             ->whereIn('id', $validated['orders'])
@@ -98,7 +104,6 @@ class RouteController extends Controller
 
         $addresses = $orders->map(function ($order) {
             $a = $order->companyAddress->address;
-
             return "{$a->street} {$a->house_number}, {$a->city}, {$a->country}";
         });
 
@@ -107,7 +112,7 @@ class RouteController extends Controller
         $response = Http::get('https://maps.googleapis.com/maps/api/directions/json', [
             'origin' => $origin,
             'destination' => $origin,
-            'waypoints' => 'optimize:true|'.$addresses->implode('|'),
+            'waypoints' => 'optimize:true|' . $addresses->implode('|'),
             'key' => env('GOOGLE_MAPS_API_KEY'),
         ]);
 
@@ -115,40 +120,60 @@ class RouteController extends Controller
 
         $route = Route::create([
             'driver_information_id' => $validated['driver_id'],
-            'truck_id' => $validated['truck_id'],
-            'trailer_id' => $validated['trailer_id'] ?? null,
+            'truck_id' => 1,
             'planner_id' => Auth::id(),
             'starts_at' => $validated['date'],
         ]);
 
+        $currentTime = Carbon::createFromFormat(
+            'Y-m-d H:i',
+            $validated['date'] . ' ' . $START_HOUR . ':00',
+            'Europe/Amsterdam'
+        );
+
         if (empty($data['routes'][0])) {
 
             foreach ($orders as $index => $order) {
+
+                $currentTime->addMinutes(30);
+
                 $route->orders()->attach($order->id, [
                     'sequence' => $index + 1,
+                    'arrival_time' => $currentTime->copy(),
                 ]);
+
+                $currentTime->addMinutes($SERVICE_TIME_MIN);
             }
 
-            ToastMagic::success('Route aangemaakt zonder optimalisatie.');
+            Order::whereIn('id', $validated['orders'])
+                ->update(['status' => 'planned']);
 
-            return back();
+            return back()->with('warning', 'Route aangemaakt zonder optimalisatie');
         }
 
         $routeData = $data['routes'][0];
-
         $optimized = $routeData['waypoint_order'];
+        $legs = $routeData['legs'];
 
         foreach ($optimized as $index => $orderIndex) {
+
+            $leg = $legs[$index];
+
+            $currentTime->addSeconds($leg['duration']['value']);
+
+            $arrivalTime = $currentTime->copy();
+
             $route->orders()->attach($orders[$orderIndex]->id, [
                 'sequence' => $index + 1,
+                'arrival_time' => $arrivalTime,
             ]);
+
+            $currentTime->addMinutes($SERVICE_TIME_MIN);
         }
 
         Order::whereIn('id', $validated['orders'])
             ->update(['status' => 'planned']);
 
-        ToastMagic::success('Route aangemaakt.');
-
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Route aangemaakt');
     }
 }
