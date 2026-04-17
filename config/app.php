@@ -123,4 +123,6 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    'google_api_key' => env('GOOGLE_API_KEY'),
+    'our_address' => env('OUR_ADDRESS'),
 ];

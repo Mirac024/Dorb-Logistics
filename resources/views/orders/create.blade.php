@@ -22,7 +22,7 @@
         <div>
             <label class="block text-sm font-medium mb-1">Leverdatum</label>
             <input type="date" name="delivery_date"
-                min="{{ now()->addDay()->toDateString() }}"
+                min="{{ now()->addDays(3)->toDateString() }}"
                 value="{{ old('delivery_date') }}"
                 class="w-full border rounded-xl px-3 py-2 text-sm @error('delivery_date') border-red-500 @enderror"
                 required>
@@ -48,9 +48,9 @@
                 class="w-full border rounded-xl px-3 py-2 text-sm @error('company_address_id') border-red-500 @enderror"
                 required>
                 <option value="">-- Selecteer locatie --</option>
-                @foreach ($addresses as $address)
-                    <option value="{{ $address->id }}" {{ old('company_address_id') == $address->id ? 'selected' : '' }}>
-                        {{ $address->street }} {{ $address->house_number }}{{ $address->house_number_suffix }}, {{ $address->city }}
+                @foreach ($addresses as $companyAddress)
+                    <option value="{{ $companyAddress->id }}" {{ old('company_address_id') == $companyAddress->id ? 'selected' : '' }}>
+                        {{ $companyAddress->company->name }} — {{ $companyAddress->address->street }} {{ $companyAddress->address->house_number }}, {{ $companyAddress->address->city }}
                     </option>
                 @endforeach
             </select>

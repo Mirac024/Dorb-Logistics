@@ -1,89 +1,55 @@
 <x-layouts.app>
+    <div class="w-full max-w-7xl">
+        <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+            <div class="border-b border-gray-200 px-8 py-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-semibold tracking-tight text-gray-900">Bedrijven</h1>
+                        <p class="mt-2 text-sm text-gray-600">Overzicht van alle klanten binnen het systeem.</p>
+                    </div>
+                </div>
+            </div>
 
-<div class="max-w-7xl mx-auto mt-10 bg-white shadow-lg rounded-lg p-8">
-
-<h2 class="text-2xl font-bold mb-6 text-center" style="color:#328586;">
-Companies
-</h2>
-
-
-<div class="overflow-x-auto">
-
-<table class="w-full border-collapse">
-
-<thead style="background:#328586;" class="text-white">
-<tr>
-<th class="p-3 text-left">ID</th>
-<th class="p-3 text-left">Name</th> 
-<th class="p-3 text-left">Email</th>
-<th class="p-3 text-left">IBAN</th>
-<th class="p-3 text-left">VAT</th>
-<th class="p-3 text-left">Business ID</th>
-<th class="p-3 text-left">Country</th>
-<th class="p-3 text-left">Phone</th>
-<th class="p-3 text-left">Contact</th>
-</tr>
-</thead>
-
-<tbody>
-
-@foreach($companies as $company)
-
-<tr class="border-b hover:bg-gray-50">
-
-<td class="p-3 font-semibold" style="color:#58dd0f;">
-{{ $company->id }}
-</td>
-
-<td class="p-3">
-{{ $company->name }}
-</td>
-
-<td class="p-3">
-{{ $company->email }}
-</td>
-
-<td class="p-3 text-gray-600">
-{{ $company->iban }}
-</td>
-
-<td class="p-3">
-<span class="px-3 py-1 rounded text-white text-sm"
-style="background:#58dd0f;">
-{{ $company->vat_number }}
-</span>
-</td>
-
-<td class="p-3">
-{{ $company->business_id }}
-</td>
-
-<td class="p-3">
-{{ $company->country }}
-</td>
-
-<td class="p-3">
-{{ $company->phone_number }}
-</td>
-
-<td class="p-3">
-<a href="{{ route('companies.contacts.create', $company->id) }}"
-class="px-3 py-1 text-white rounded"
-style="background:#58dd0f;">
-Contact toevoegen
-</a>
-</td>
-
-</tr>
-
-@endforeach
-
-</tbody>
-
-</table>
-
-</div>
-
-</div>
-
+            <div class="px-8 py-6">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Bedrijfsnaam</th>
+                                <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">E-mail</th>
+                                <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Telefoonnummer</th>
+                                <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Land</th>
+                                <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Plaats</th>
+                                <th class="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-500">Acties</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 bg-white">
+                            @forelse($companies as $company)
+                                @php $primary = $company->addresses->firstWhere('pivot.is_primary', true) ?? $company->addresses->first(); @endphp
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">{{ $company->name }}</td>
+                                    <td class="px-6 py-4 text-sm text-gray-600">{{ $company->email }}</td>
+                                    <td class="px-6 py-4 text-sm text-gray-600">{{ $company->phone_number }}</td>
+                                    <td class="px-6 py-4 text-sm text-gray-600">{{ $company->country }}</td>
+                                    <td class="px-6 py-4 text-sm text-gray-600">{{ $primary->city ?? '-' }}</td>
+                                    <td class="px-6 py-4 text-right text-sm font-medium">
+                                        <a href="{{ route('companies.show', $company) }}"
+                                           class="text-indigo-600 hover:text-indigo-800">
+                                            Bekijken
+                                        </a>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="6" class="px-6 py-6 text-center text-sm text-gray-500">
+                                        Geen bedrijven gevonden.
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 </x-layouts.app>
