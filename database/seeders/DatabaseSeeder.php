@@ -275,5 +275,17 @@ class DatabaseSeeder extends Seeder
         ]);
         $routeVerleden->orders()->attach($order4->id, ['sequence' => 1]);
         $routeVerleden->orders()->attach($order5->id, ['sequence' => 2]);
+
+        // -------------------------
+        // Bulk data (80+ records)
+        // -------------------------
+        $this->call([
+            TrailerSeeder::class,
+            TruckSeeder::class,
+            CustomerSeeder::class,
+            DriverSeeder::class,
+            OrderSeeder::class,
+            RouteSeeder::class,
+        ]);
     }
 }
