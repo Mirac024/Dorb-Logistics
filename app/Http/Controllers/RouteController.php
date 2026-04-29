@@ -11,6 +11,7 @@ use Devrabiul\ToastMagic\Facades\ToastMagic;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
+use Carbon\Carbon;
 
 class RouteController extends Controller
 {
@@ -80,6 +81,8 @@ class RouteController extends Controller
             'orders' => 'required|array|min:1',
             'orders.*' => 'exists:orders,id',
             'date' => 'required|date',
+            'truck_id' => 'required|exists:trucks,id',
+            'trailer_id' => 'nullable|exists:trailers,id',
         ]);
 
         $START_HOUR = 7;
@@ -101,8 +104,12 @@ class RouteController extends Controller
             'origin' => $origin,
             'destination' => $origin,
             'waypoints' => 'optimize:true|' . $addresses->implode('|'),
-            'key' => env('GOOGLE_MAPS_API_KEY'),
+            'key' => env('GOOGLE_API_KEY'),
         ]);
+
+        if (!$response->successful()) {
+            return back()->with('error', 'Google Maps API fout');
+        }
 
         $data = $response->json();
 
@@ -120,7 +127,7 @@ class RouteController extends Controller
             'Europe/Amsterdam'
         );
 
-        if (empty($data['routes'][0])) {
+        if (!isset($data['routes']) || empty($data['routes'])) {
 
             foreach ($orders as $index => $order) {
 
@@ -128,7 +135,7 @@ class RouteController extends Controller
 
                 $route->orders()->attach($order->id, [
                     'sequence' => $index + 1,
-                    'arrival_time' => $currentTime->copy(),
+                    'delivery_date' => $currentTime->copy(),
                 ]);
 
                 $currentTime->addMinutes($SERVICE_TIME_MIN);
@@ -137,14 +144,17 @@ class RouteController extends Controller
             Order::whereIn('id', $validated['orders'])
                 ->update(['status' => 'planned']);
 
-            return back()->with('warning', 'Route aangemaakt zonder optimalisatie');
+            return redirect('/routes')->with('success', 'Route aangemaakt');
         }
 
         $routeData = $data['routes'][0];
-        $optimized = $routeData['waypoint_order'];
-        $legs = $routeData['legs'];
+
+        $optimized = $routeData['waypoint_order'] ?? [];
+        $legs = $routeData['legs'] ?? [];
 
         foreach ($optimized as $index => $orderIndex) {
+
+            if (!isset($legs[$index])) continue;
 
             $leg = $legs[$index];
 
@@ -154,7 +164,7 @@ class RouteController extends Controller
 
             $route->orders()->attach($orders[$orderIndex]->id, [
                 'sequence' => $index + 1,
-                'arrival_time' => $arrivalTime,
+                'delivery_date' => $arrivalTime,
             ]);
 
             $currentTime->addMinutes($SERVICE_TIME_MIN);
@@ -163,6 +173,7 @@ class RouteController extends Controller
         Order::whereIn('id', $validated['orders'])
             ->update(['status' => 'planned']);
 
-        return redirect()->back()->with('success', 'Route aangemaakt');
+
+        return redirect('/routes')->with('success', 'Route aangemaakt');
     }
 }

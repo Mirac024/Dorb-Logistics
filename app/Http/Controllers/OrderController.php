@@ -68,7 +68,9 @@ class OrderController extends Controller
 
         $companyId  = $company->id;
         $maxPallets = $this->maxPallets();
-        $addresses  = CompanyAddress::with('address', 'company')->get();
+        $addresses = CompanyAddress::with('address')
+            ->where('company_id', $company->id)
+            ->get();
 
         return view('orders.create', compact('addresses', 'maxPallets'));
     }
@@ -125,7 +127,7 @@ class OrderController extends Controller
 
             $response = Http::withHeaders([
                 'Content-Type' => 'application/json',
-                'X-Goog-Api-Key' => config('services.google.maps_key_2'),
+                'X-Goog-Api-Key' => env('GOOGLE_API_KEY_2'),
                 'X-Goog-FieldMask' => 'routes.distanceMeters',
             ])->post('https://routes.googleapis.com/directions/v2:computeRoutes', [
                 'origin' => ['address' => $originAddress],

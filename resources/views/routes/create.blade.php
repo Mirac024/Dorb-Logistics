@@ -184,7 +184,7 @@
 
             endItem.innerHTML = `
                 <div>
-                    <p class="font-semibold">Tijd Terukomst</p>
+                    <p class="font-semibold">Tijd Terugkomst</p>
                     <p class="text-sm">${lastLeg.end_address}</p>
                 </div>
 

@@ -35,14 +35,17 @@
                                 <span class="text-lg font-semibold text-gray-800">
                                     Route #{{ $route->id }}
                                 </span>
-                                <span class="ml-3 text-sm text-gray-500">
+                                                        <span class="ml-3 text-sm text-gray-500">
                                     {{ \Carbon\Carbon::parse($route->starts_at)->format('d-m-Y') }}
                                 </span>
+                                                    </div>
+
+                                                    <div class="flex items-center gap-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-medium
+                                    {{ $route->status === 'completed' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700' }}">
+                                    {{ ucfirst($route->status ?? 'gepland') }}
+                                </span>
                             </div>
-                            <span class="px-3 py-1 rounded-full text-xs font-medium
-                                {{ $route->status === 'completed' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700' }}">
-                                {{ ucfirst($route->status ?? 'gepland') }}
-                            </span>
                         </div>
 
                         <ol class="space-y-2">
